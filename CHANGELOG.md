@@ -4,6 +4,23 @@ All notable changes to BoxMetric are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-11-30
+
+### Fixed
+
+Theme compatibility. Patterns found on a live customer site, now part of our hostile theme test:
+
+- `label > input[type="checkbox"] { position: static !important }` pushed the lift and extra service boxes to the right. The real checkbox now covers the whole label.
+- `input[type="checkbox"] { clip: rect(1px, 1px, 1px, 1px) }` left taps with nothing to land on. Our checkboxes are unclipped.
+- `input[type="checkbox"] + label::before` drew a second box over the consent tick and padded it. Switched off on our boxes, which stay 22px squares and ignore taps so the real checkbox gets them.
+- `form button { height: auto; display: inline-flex; white-space: nowrap; color: ... }` collapsed the icon picker grid to thin columns and turned its group chips white on white.
+- `select { visibility: hidden }` (themes that swap in their own dropdown on page load) hid the icon picker's group dropdown. Every BoxMetric dropdown stays visible.
+
+Our own layout:
+
+- On phones the icon button in "Something not listed?" slid under the item name box. The column is now as wide as the button.
+- The close button on the phone summary sheet was squeezed into a tall oval. It is a 36px circle again.
+
 ## [1.0.3] - 2026-11-30
 
 ### Fixed

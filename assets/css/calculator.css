@@ -1733,6 +1733,31 @@
 	white-space: nowrap;
 }
 
+/* Themes that restyle every `form button` turned these white on white. */
+.msvcalc .msvcalc__picker-chips .msvcalc__chip {
+	display: flex !important;
+	align-items: center !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	color: var(--msvcalc-text) !important;
+	-webkit-text-fill-color: currentColor !important;
+	background: var(--msvcalc-card) !important;
+	border: 1px solid var(--msvcalc-line) !important;
+	border-radius: 999px !important;
+	font-size: 0.75rem !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+	box-shadow: none !important;
+}
+
+.msvcalc .msvcalc__picker-chips .msvcalc__chip:hover {
+	border-color: var(--msvcalc-accent) !important;
+	color: var(--msvcalc-accent) !important;
+}
+
 .msvcalc__picker-chips .msvcalc__chip[aria-pressed="true"] {
 	background: var(--msvcalc-gradient) !important;
 	border-color: transparent !important;
@@ -1745,6 +1770,56 @@
 	gap: 4px;
 	max-height: 248px;
 	overflow-y: auto;
+}
+
+/*
+ * Many themes style every `form button` (height: auto, inline-flex, nowrap, wide
+ * padding). Our picker sits inside a form, so the icons collapsed to a sliver.
+ */
+/*
+ * Some themes hide every select (`visibility: hidden`) and swap in their own
+ * dropdown with a script that only runs on page load. Ours are drawn later, so
+ * keep every BoxMetric dropdown visible.
+ */
+.msvcalc select,
+.msvcalc__picker select {
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+/* The icon picker's search box and group dropdown: a clear box in every theme. */
+.msvcalc__picker .msvcalc__input {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	line-height: 1.3 !important;
+	color: var(--msvcalc-text) !important;
+	-webkit-text-fill-color: var(--msvcalc-text) !important;
+	background-color: var(--msvcalc-card) !important;
+	border: 1px solid var(--msvcalc-line) !important;
+	border-radius: var(--msvcalc-r-sm) !important;
+}
+
+.msvcalc__picker .msvcalc__input:focus {
+	border-color: var(--msvcalc-accent) !important;
+}
+
+.msvcalc .msvcalc__picker-icon {
+	display: grid !important;
+	place-items: center !important;
+	width: auto !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	height: 44px !important;
+	min-height: 44px !important;
+	margin: 0 !important;
+	line-height: 1 !important;
+	white-space: normal !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
 }
 
 .msvcalc__picker-icon {
@@ -2175,8 +2250,13 @@
 .msvcalc__sheet-close {
 	display: none;
 	place-items: center;
+	/* A round 36px button: never squeezed by the title row beside it. */
+	flex: none;
+	box-sizing: border-box;
 	width: 36px;
+	min-width: 36px;
 	height: 36px;
+	padding: 0 !important;
 	border-radius: 50% !important;
 	background: rgba(255, 255, 255, 0.08) !important;
 	color: #ffffff !important;
@@ -2724,6 +2804,70 @@
 	margin: 0;
 }
 
+/*
+ * Keep the real tick boxes out of the row, and tappable, in every theme.
+ * Some themes set `label > input[type="checkbox"] { position: static !important }`,
+ * which put the hidden box back in the row and pushed our drawn box to the right.
+ * Others clip every checkbox to nothing, so a tap had nothing to land on.
+ * The real box now covers the whole label, so a click anywhere still ticks it.
+ */
+.msvcalc .msvcalc__toggle-check input[type="checkbox"],
+.msvcalc .msvcalc__extra input[type="checkbox"] {
+	position: absolute !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	opacity: 0 !important;
+	clip: auto !important;
+	clip-path: none !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+	z-index: 2 !important;
+	cursor: pointer;
+}
+
+/*
+ * Some themes draw their own box with `input[type="checkbox"] + label::before`.
+ * Our drawn box is that label, so switch the theme's extra box off.
+ */
+.msvcalc .msvcalc__check::before,
+.msvcalc .msvcalc__check::after {
+	content: none !important;
+	display: none !important;
+}
+
+/* The same themes pad that label, which stretched our box. Keep it a 22px square. */
+.msvcalc .msvcalc__check {
+	box-sizing: border-box !important;
+	width: 22px !important;
+	min-width: 22px !important;
+	height: 22px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1 !important;
+	/* Only a picture: taps always land on the real checkbox above it. */
+	pointer-events: none !important;
+}
+
+.msvcalc .msvcalc__consent input[type="checkbox"] {
+	z-index: 2 !important;
+	cursor: pointer;
+	position: absolute !important;
+	top: 12px !important;
+	left: 14px !important;
+	width: 22px !important;
+	height: 22px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	opacity: 0 !important;
+	clip: auto !important;
+	clip-path: none !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+}
+
 .msvcalc__fieldset {
 	margin: 0;
 	padding: 0;
@@ -3080,7 +3224,8 @@
 	}
 
 	.msvcalc__custom-form {
-		grid-template-columns: 46px minmax(0, 1fr) auto;
+		/* 72px: the icon button with its chevron, so it never slides under the name box. */
+		grid-template-columns: 72px minmax(0, 1fr) auto;
 	}
 
 	.msvcalc__custom-form > .msvcalc__field--qty {

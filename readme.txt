@@ -4,7 +4,7 @@ Tags: moving calculator, moving company, volume calculator, moving quote, remova
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,6 +163,12 @@ By default your settings, items and quote requests are kept, in case you reinsta
 
 == Changelog ==
 
+= 1.0.4 =
+* Works cleanly with more themes. Some themes restyle every checkbox, button and dropdown on the page, and that leaked into the calculator. BoxMetric now keeps its own look:
+* Tick boxes ("There is a lift", extra services, consent) sit in the right place, show one box, and tick on the first tap.
+* The icon picker for your own items shows its icons, group chips and group dropdown properly.
+* On phones, the icon button no longer slides under the item name box, and the close button on the summary sheet is round again.
+
 = 1.0.3 =
 * Item counts read "1 item" instead of "1 items", in the summary bar on phones, search results and room labels.
 
@@ -185,6 +191,9 @@ By default your settings, items and quote requests are kept, in case you reinsta
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Better theme compatibility: tick boxes, the icon picker and phone buttons keep their look in every theme.
 
 = 1.0.3 =
 Small wording fix: "1 item" instead of "1 items".
