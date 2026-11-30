@@ -406,7 +406,7 @@
 									renderItems();
 								},
 							},
-							[ icon( r.icon, 20 ), h( 'span', { text: r.name } ), h( 'small', { text: sprintf( t.itemCount, count ) } ) ]
+							[ icon( r.icon, 20 ), h( 'span', { text: r.name } ), h( 'small', { text: sprintf( 1 === count && t.itemCountOne ? t.itemCountOne : t.itemCount, count ) } ) ]
 						),
 						h( 'span.msvcalc-ed-room-tools', {}, [
 							h( 'button.button-link', { type: 'button', 'aria-label': t.moveUp, title: t.moveUp, text: '↑', onClick: function () {

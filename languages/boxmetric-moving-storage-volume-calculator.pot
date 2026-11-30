@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: BoxMetric: Moving & Storage Volume Calculator 1.0.2\n"
+"Project-Id-Version: BoxMetric: Moving & Storage Volume Calculator 1.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/boxmetric-moving-storage-volume-calculator\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6656,4 +6656,28 @@ msgstr ""
 #: blocks/calculator/block.json
 msgctxt "block keyword"
 msgid "truck"
+msgstr ""
+
+#. translators: %d: number of items, always 1.
+#: includes/class-msvcalc-frontend.php:375
+#, php-format
+msgid "%d item"
+msgstr ""
+
+#. translators: %d: number of matching items, always 1.
+#: includes/class-msvcalc-frontend.php:382
+#, php-format
+msgid "%d matching item"
+msgstr ""
+
+#. translators: %s: number of items in the list, always 1.
+#: includes/class-msvcalc-frontend.php:386
+#, php-format
+msgid "%s item"
+msgstr ""
+
+#. translators: %s: number of items in the list.
+#: includes/class-msvcalc-frontend.php:384
+#, php-format
+msgid "%s items"
 msgstr ""

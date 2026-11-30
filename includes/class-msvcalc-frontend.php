@@ -371,11 +371,19 @@ final class MSVCalc_Frontend {
 			'boxAdded'        => __( '%s boxes set in your list.', 'boxmetric-moving-storage-volume-calculator' ),
 			/* translators: %d: number of items. */
 			'groupItems'      => __( '%d items', 'boxmetric-moving-storage-volume-calculator' ),
+			/* translators: %d: number of items, always 1. */
+			'groupItemsOne'   => __( '%d item', 'boxmetric-moving-storage-volume-calculator' ),
 			'search'          => __( 'Search items, e.g. sofa, fridge, boxes', 'boxmetric-moving-storage-volume-calculator' ),
 			'searchLabel'     => __( 'Search all items', 'boxmetric-moving-storage-volume-calculator' ),
 			'noResults'       => __( 'No items match. Add it as a custom item below.', 'boxmetric-moving-storage-volume-calculator' ),
 			/* translators: %d: number of matching items. */
 			'results'         => __( '%d matching items', 'boxmetric-moving-storage-volume-calculator' ),
+			/* translators: %d: number of matching items, always 1. */
+			'resultsOne'      => __( '%d matching item', 'boxmetric-moving-storage-volume-calculator' ),
+			/* translators: %s: number of items in the list. */
+			'countMany'       => __( '%s items', 'boxmetric-moving-storage-volume-calculator' ),
+			/* translators: %s: number of items in the list, always 1. */
+			'countOne'        => __( '%s item', 'boxmetric-moving-storage-volume-calculator' ),
 			'showAll'         => __( 'Show all items', 'boxmetric-moving-storage-volume-calculator' ),
 			'showLess'        => __( 'Show common items only', 'boxmetric-moving-storage-volume-calculator' ),
 			/* translators: %s: item name. */

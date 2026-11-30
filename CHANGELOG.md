@@ -4,6 +4,12 @@ All notable changes to BoxMetric are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-11-30
+
+### Fixed
+
+- Item counts read "1 item" instead of "1 items": the summary bar on phones, search results, room group labels and the room counts in the admin "Rooms & items" editor.
+
 ## [1.0.2] - 2026-11-30
 
 ### Changed

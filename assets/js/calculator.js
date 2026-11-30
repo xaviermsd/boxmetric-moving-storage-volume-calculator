@@ -471,6 +471,19 @@
 		return String( text ).replace( /%(\d\$)?[sd]/, String( value ) ).replace( '%%', '%' );
 	}
 
+	/**
+	 * "1 item" or "3 items": picks the singular text for exactly one.
+	 *
+	 * @param {number} n    How many.
+	 * @param {string} one  Text for one, with a placeholder.
+	 * @param {string} many Text for any other number, with a placeholder.
+	 * @param {string} [shown] The number as shown, for example "1,200".
+	 * @return {string} Text.
+	 */
+	function countText( n, one, many, shown ) {
+		return sprintf( 1 === n && one ? one : many, undefined === shown ? n : shown );
+	}
+
 	function clampQty( value ) {
 		const n = parseInt( value, 10 );
 		if ( isNaN( n ) || n < 0 ) {
@@ -1076,7 +1089,7 @@
 					h( 'span.msvcalc__group-icon', {}, [ icon( group.icon, 22 ) ] ),
 					h( 'span.msvcalc__group-text', {}, [
 						h( 'span.msvcalc__group-name', { text: group.name } ),
-						h( 'span.msvcalc__group-meta', { text: sprintf( t.groupItems, total ) } ),
+						h( 'span.msvcalc__group-meta', { text: countText( total, t.groupItemsOne, t.groupItems ) } ),
 					] ),
 					badge,
 				]
@@ -1301,7 +1314,7 @@
 			} );
 		} );
 		box.hidden = false;
-		box.appendChild( h( 'p.msvcalc__results-count', { text: matches.length ? sprintf( t.results, matches.length ) : t.noResults } ) );
+		box.appendChild( h( 'p.msvcalc__results-count', { text: matches.length ? countText( matches.length, t.resultsOne, t.results ) : t.noResults } ) );
 		const list = h( 'ul.msvcalc__grid.msvcalc__grid--results', { role: 'list' } );
 		const saved = this.cards;
 		this.cards = {};
@@ -2083,7 +2096,7 @@
 		this.updateRoomTotal();
 
 		this.dockTotal.textContent = this.volumeText( totals.load, true );
-		this.dockCount.textContent = fmt( totals.count, 0 ) + ' ' + t.items.toLowerCase();
+		this.dockCount.textContent = t.countMany ? countText( totals.count, t.countOne, t.countMany, fmt( totals.count, 0 ) ) : fmt( totals.count, 0 ) + ' ' + t.items.toLowerCase();
 
 		this.save();
 

@@ -4,7 +4,7 @@ Tags: moving calculator, moving company, volume calculator, moving quote, remova
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,6 +163,9 @@ By default your settings, items and quote requests are kept, in case you reinsta
 
 == Changelog ==
 
+= 1.0.3 =
+* Item counts read "1 item" instead of "1 items", in the summary bar on phones, search results and room labels.
+
 = 1.0.2 =
 * Clearer quote journey in two steps: build your list first, then add your contact and moving details. Visitors never need to give their name to use the calculator.
 * The quote button is never greyed out. It says what happens next, or that the list needs at least one item.
@@ -182,6 +185,9 @@ By default your settings, items and quote requests are kept, in case you reinsta
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Small wording fix: "1 item" instead of "1 items".
 
 = 1.0.2 =
 A clearer two-step quote journey, and quote form fields that stay visible in every theme.

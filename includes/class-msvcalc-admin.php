@@ -919,6 +919,8 @@ final class MSVCalc_Admin {
 			'none'          => __( 'Nothing here yet.', 'boxmetric-moving-storage-volume-calculator' ),
 			/* translators: %d: number of items. */
 			'itemCount'     => __( '%d items', 'boxmetric-moving-storage-volume-calculator' ),
+			/* translators: %d: number of items in a room, always 1. */
+			'itemCountOne'  => __( '%d item', 'boxmetric-moving-storage-volume-calculator' ),
 			'invalidVolume' => __( 'Enter a volume above zero.', 'boxmetric-moving-storage-volume-calculator' ),
 		);
 	}
