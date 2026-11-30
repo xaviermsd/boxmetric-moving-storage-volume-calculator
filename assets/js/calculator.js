@@ -22,6 +22,19 @@
 	const t = config.i18n;
 	const s = config.settings;
 	const reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	// The quote journey rules (assets/js/quote-state.js). If a cache plugin ever drops that
+	// file, every move is allowed, which is how the calculator behaved before it existed.
+	const flow = window.msvcalcQuoteState || null;
+
+	/**
+	 * "Step 1 of 2" for the quote journey.
+	 *
+	 * @param {number} n This step.
+	 * @return {string} Label.
+	 */
+	function stepLabel( n ) {
+		return String( t.stepOf || 'Step %1$d of %2$d' ).replace( '%1$d', String( n ) ).replace( '%2$d', '2' );
+	}
 
 	/* ------------------------------------------------------------------ */
 	/* Helpers                                                              */
@@ -606,6 +619,9 @@
 			query: '',
 			view: 'items',
 		};
+		this.flowState = { step: 'list', sending: 'ready' };
+		root.dataset.msvcalcStep = 'list';
+		root.dataset.msvcalcQuote = 'ready';
 		this.displayed = 0;
 		this.restore();
 		this.readShared();
@@ -616,6 +632,25 @@
 			this.toast( t.sharedLoaded );
 		}
 	}
+
+	/**
+	 * Move one of the quote machines and show the new state on the calculator.
+	 *
+	 * @param {string} machine 'step' or 'sending'.
+	 * @param {string} event   What happened.
+	 * @param {Object} [ctx]   Extra facts, for example { items: 3 }.
+	 * @return {boolean} Whether the move was allowed.
+	 */
+	Calculator.prototype.go = function ( machine, event, ctx ) {
+		const current = this.flowState[ machine ];
+		const result = flow ? flow[ machine ]( current, event, ctx ) : { to: current, why: '' };
+		if ( ! result.to ) {
+			return false;
+		}
+		this.flowState[ machine ] = result.to;
+		this.root.dataset[ 'step' === machine ? 'msvcalcStep' : 'msvcalcQuote' ] = result.to;
+		return true;
+	};
 
 	Calculator.prototype.storageKey = function () {
 		return s.storageKey;
@@ -1694,17 +1729,22 @@
 
 		const actions = h( 'div.msvcalc__actions' );
 		if ( this.quoteEnabled ) {
+			// Never a greyed-out button: it always says what happens next, or what is missing.
+			this.ctaNote = h( 'p.msvcalc__cta-note', { id: this.uid + '-cta-note' } );
 			this.ctaButton = h(
 				'button.msvcalc__button.msvcalc__button--primary',
 				{
 					type: 'button',
+					'aria-describedby': this.uid + '-cta-note',
 					onClick: function () {
-						self.showQuote();
+						self.continueToQuote();
 					},
 				},
 				[ h( 'span', { text: s.cta } ), icon( 'arrow', 18 ) ]
 			);
+			actions.appendChild( h( 'p.msvcalc__journey-step.msvcalc__journey-step--dark', { text: stepLabel( 1 ) } ) );
 			actions.appendChild( this.ctaButton );
+			actions.appendChild( this.ctaNote );
 		}
 		this.shareButton = h(
 			'button.msvcalc__button.msvcalc__button--soft',
@@ -2002,7 +2042,11 @@
 		this.emptyNote.hidden = totals.count > 0;
 		this.root.classList.toggle( 'msvcalc--has-items', totals.count > 0 );
 		if ( this.ctaButton ) {
-			this.ctaButton.disabled = totals.count < 1;
+			this.ctaNote.textContent = totals.count > 0 ? t.ctaReady : t.ctaEmpty;
+			this.ctaNote.classList.toggle( 'is-empty', totals.count < 1 );
+			if ( totals.count > 0 ) {
+				this.ctaNote.classList.remove( 'is-alert' );
+			}
 		}
 
 		// Tab badges.
@@ -2205,8 +2249,28 @@
 
 	/* ---------------------------- Quote ------------------------------- */
 
+	/**
+	 * The summary button: on to the details step, or say what is missing.
+	 * Nothing on the details form is checked here; that waits for "Send".
+	 */
+	Calculator.prototype.continueToQuote = function () {
+		const count = ( this.lastTotals || this.totals() ).count;
+		if ( count < 1 ) {
+			this.ctaNote.textContent = t.ctaEmpty;
+			this.ctaNote.classList.remove( 'is-alert' );
+			void this.ctaNote.offsetWidth;
+			this.ctaNote.classList.add( 'is-alert' );
+			this.announce( t.ctaEmpty );
+			return;
+		}
+		this.showQuote();
+	};
+
 	Calculator.prototype.showQuote = function () {
 		if ( ! this.quoteEnabled ) {
+			return;
+		}
+		if ( ! this.go( 'step', 'continue', { items: ( this.lastTotals || this.totals() ).count } ) ) {
 			return;
 		}
 		if ( this.root.classList.contains( 'msvcalc--sheet-open' ) ) {
@@ -2233,6 +2297,8 @@
 	};
 
 	Calculator.prototype.showItems = function () {
+		// The details form stays built and hidden, so going back keeps what was typed.
+		this.go( 'step', 'back' );
 		this.state.view = 'items';
 		this.quoteView.hidden = true;
 		this.itemsView.hidden = false;
@@ -2294,7 +2360,7 @@
 		}
 		if ( 'hidden' !== f.access ) {
 			const floorSelect = function () {
-				const select = h( 'select.msvcalc__input', {}, [ h( 'option', { value: '', text: t.choose } ) ] );
+				const select = h( 'select.msvcalc__input', {}, [ h( 'option', { value: '', text: t.chooseFloor || t.choose } ) ] );
 				Object.keys( s.floors ).forEach( function ( key ) {
 					select.appendChild( h( 'option', { value: key, text: s.floors[ key ] } ) );
 				} );
@@ -2314,7 +2380,7 @@
 				);
 				fieldsWrap.appendChild( field );
 			} );
-			const parking = h( 'select.msvcalc__input', {}, [ h( 'option', { value: '', text: t.choose } ) ] );
+			const parking = h( 'select.msvcalc__input', {}, [ h( 'option', { value: '', text: t.chooseParking || t.choose } ) ] );
 			Object.keys( s.parking ).forEach( function ( key ) {
 				parking.appendChild( h( 'option', { value: key, text: s.parking[ key ] } ) );
 			} );
@@ -2378,7 +2444,7 @@
 		] );
 
 		const status = h( 'p.msvcalc__form-status', { role: 'alert' } );
-		const submit = h( 'button.msvcalc__button.msvcalc__button--primary.msvcalc__button--wide', { type: 'submit' }, [ h( 'span', { text: s.cta } ), icon( 'arrow', 18 ) ] );
+		const submit = h( 'button.msvcalc__button.msvcalc__button--primary.msvcalc__button--wide', { type: 'submit' }, [ h( 'span', { text: t.submitQuote || s.cta } ), icon( 'arrow', 18 ) ] );
 
 		const form = h(
 			'form.msvcalc__quote-form',
@@ -2404,6 +2470,7 @@
 					},
 					[ h( 'span.msvcalc__back-icon', {}, [ icon( 'arrow', 16 ) ] ), h( 'span', { text: t.edit } ) ]
 				),
+				h( 'p.msvcalc__journey-step', { text: stepLabel( 2 ) } ),
 				h( 'h3.msvcalc__quote-title', { text: t.quoteTitle } ),
 				h( 'p.msvcalc__muted', { text: t.quoteHelp } ),
 				( this.forgotBox = h( 'div.msvcalc__forgot', { hidden: true } ) ),
@@ -2493,13 +2560,19 @@
 			custom: custom,
 		};
 
+		// One request at a time: a second click while this one is on its way does nothing.
+		if ( ! this.go( 'sending', 'send' ) ) {
+			return;
+		}
 		submit.disabled = true;
+		submit.setAttribute( 'aria-busy', 'true' );
 		// The same branded loader as the start screen, over the form.
 		const busy = loader( t.sending );
 		busy.classList.add( 'msvcalc__overlay' );
 		this.quoteView.appendChild( busy );
 		const idle = function () {
 			submit.disabled = false;
+			submit.removeAttribute( 'aria-busy' );
 			busy.remove();
 		};
 		status.textContent = t.sending;
@@ -2537,9 +2610,11 @@
 				idle();
 				if ( result.ok && result.data && result.data.ok ) {
 					status.textContent = '';
+					self.go( 'sending', 'ok' );
 					self.quoteSent( result.data );
 					return;
 				}
+				self.go( 'sending', 'fail' );
 				const data = result.data || {};
 				const fields = data.data && data.data.fields ? data.data.fields : {};
 				Object.keys( fields ).forEach( function ( key ) {
@@ -2552,6 +2627,7 @@
 			} )
 			.catch( function () {
 				idle();
+				self.go( 'sending', 'fail' );
 				status.textContent = t.error;
 			} );
 	};
@@ -2578,6 +2654,7 @@
 		tick.appendChild( path );
 
 		this.quoteView.textContent = '';
+		this.go( 'step', 'sent' );
 		const self = this;
 		const totals = this.lastTotals || this.totals();
 		const recap = [
@@ -2654,6 +2731,8 @@
 	 * @param {boolean} clear Whether to empty the list.
 	 */
 	Calculator.prototype.afterSent = function ( clear ) {
+		this.go( 'sending', 'reset' );
+		this.go( 'step', clear ? 'restart' : 'edit' );
 		this.root.classList.remove( 'msvcalc--sent' );
 		this.quoteView.textContent = '';
 		if ( clear ) {

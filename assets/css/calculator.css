@@ -1870,6 +1870,147 @@
 	animation: msvcalc-shake 0.36s var(--msvcalc-ease);
 }
 
+/*
+ * Quote form fields: a clear box in every theme.
+ * Themes and page builders often style every select on the page (no border, a
+ * fixed height, a transparent background), which hid our floor and parking
+ * dropdowns. Inside the quote form we pin the parts that make a field readable.
+ * Everything is scoped to .msvcalc__quote-form, so the theme's own forms are untouched.
+ */
+.msvcalc {
+	--msvcalc-field-line: color-mix(in srgb, var(--msvcalc-text) 48%, var(--msvcalc-card));
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__input {
+	display: block !important;
+	width: 100% !important;
+	max-width: none !important;
+	height: auto !important;
+	min-height: 48px !important;
+	margin: 0 !important;
+	padding: 12px 14px !important;
+	font-size: 1rem !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+	text-indent: 0 !important;
+	color: var(--msvcalc-text) !important;
+	-webkit-text-fill-color: var(--msvcalc-text) !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+	background-color: var(--msvcalc-card) !important;
+	border: 1px solid #8e99a3 !important;
+	border-color: var(--msvcalc-field-line) !important;
+	border-radius: var(--msvcalc-r-sm) !important;
+	box-shadow: none !important;
+	outline: none;
+}
+
+.msvcalc .msvcalc__quote-form textarea.msvcalc__input {
+	min-height: 96px !important;
+}
+
+.msvcalc .msvcalc__quote-form select.msvcalc__input {
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	appearance: none !important;
+	padding-right: 44px !important;
+	background-image: none !important;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+
+.msvcalc .msvcalc__quote-form select.msvcalc__input option {
+	color: var(--msvcalc-text);
+	background-color: var(--msvcalc-card);
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__input::placeholder {
+	color: var(--msvcalc-muted) !important;
+	-webkit-text-fill-color: var(--msvcalc-muted) !important;
+	opacity: 1 !important;
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__input:hover {
+	border-color: color-mix(in srgb, var(--msvcalc-accent) 55%, var(--msvcalc-field-line)) !important;
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__input:focus {
+	border-color: var(--msvcalc-accent) !important;
+	box-shadow: 0 0 0 4px var(--msvcalc-soft) !important;
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__input:focus-visible {
+	outline: 2px solid var(--msvcalc-accent);
+	outline-offset: 2px;
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__input[aria-invalid="true"] {
+	border-color: var(--msvcalc-danger) !important;
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--msvcalc-danger) 14%, transparent) !important;
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__input:disabled {
+	opacity: 0.6 !important;
+	cursor: not-allowed;
+}
+
+/* The chevron sits in the middle of the box whatever the theme does to the select. */
+.msvcalc .msvcalc__quote-form .msvcalc__select {
+	position: relative !important;
+	display: block !important;
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__select > .msvcalc-icon {
+	z-index: 1;
+}
+
+@media (max-width: 600px) {
+	/* 16px text stops phones zooming in on tap; a little more height for thumbs. */
+	.msvcalc .msvcalc__quote-form .msvcalc__input {
+		min-height: 50px !important;
+		font-size: 16px !important;
+	}
+}
+
+/* Step labels: "Step 1 of 2" in the summary, "Step 2 of 2" on the details. */
+.msvcalc .msvcalc__journey-step {
+	margin: 0 0 4px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--msvcalc-accent);
+}
+
+.msvcalc .msvcalc__journey-step--dark {
+	margin: 4px 0 0;
+	color: #7fe7d9;
+}
+
+/* Under the summary button: what happens next, or what is missing. */
+.msvcalc__cta-note {
+	margin: 0;
+	font-size: 0.8rem;
+	line-height: 1.45;
+	color: #c9d8e3;
+}
+
+.msvcalc__cta-note.is-empty {
+	color: #ffd58a;
+}
+
+.msvcalc__cta-note.is-alert {
+	animation: msvcalc-shake 0.36s var(--msvcalc-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.msvcalc__cta-note.is-alert {
+		animation: none;
+	}
+}
+
 .msvcalc__field-error {
 	min-height: 0;
 	font-size: 0.8rem;
@@ -2642,6 +2783,24 @@
 	border-color: transparent;
 	color: var(--msvcalc-ink-on-accent);
 	transform: scale(1.06);
+}
+
+/* Tick boxes and service chips in the quote form: the same clear border as the fields. */
+.msvcalc .msvcalc__quote-form .msvcalc__toggle-check input:not(:checked) + .msvcalc__check,
+.msvcalc .msvcalc__quote-form .msvcalc__extra input:not(:checked) + .msvcalc__check,
+.msvcalc .msvcalc__quote-form .msvcalc__consent input:not(:checked) + .msvcalc__check {
+	border: 1.5px solid #8e99a3;
+	border-color: var(--msvcalc-field-line);
+	background-color: var(--msvcalc-card);
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__extra:not(:has(input:checked)) {
+	border-color: var(--msvcalc-field-line);
+}
+
+.msvcalc .msvcalc__quote-form .msvcalc__extra:not(:has(input:checked)):hover,
+.msvcalc .msvcalc__quote-form .msvcalc__toggle-check:hover input:not(:checked) + .msvcalc__check {
+	border-color: var(--msvcalc-accent);
 }
 
 .msvcalc__toggle-check input:focus-visible + .msvcalc__check,

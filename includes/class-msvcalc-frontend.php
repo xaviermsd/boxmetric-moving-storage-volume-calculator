@@ -54,9 +54,19 @@ final class MSVCalc_Frontend {
 			)
 		);
 		wp_register_script(
+			'msvcalc-quote-state',
+			MSVCALC_URL . 'assets/js/quote-state.js',
+			array(),
+			MSVCALC_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
 			'msvcalc-calculator',
 			MSVCALC_URL . 'assets/js/calculator.js',
-			array( 'msvcalc-icons' ),
+			array( 'msvcalc-icons', 'msvcalc-quote-state' ),
 			MSVCALC_VERSION,
 			array(
 				'in_footer' => true,
@@ -404,8 +414,15 @@ final class MSVCalc_Frontend {
 			'resetConfirm'    => __( 'Clear your whole list?', 'boxmetric-moving-storage-volume-calculator' ),
 			'print'           => __( 'Print', 'boxmetric-moving-storage-volume-calculator' ),
 			'edit'            => __( 'Back to my items', 'boxmetric-moving-storage-volume-calculator' ),
-			'quoteTitle'      => __( 'Get your quote', 'boxmetric-moving-storage-volume-calculator' ),
-			'quoteHelp'       => __( 'Send us your inventory and we will reply with a quote.', 'boxmetric-moving-storage-volume-calculator' ),
+			'quoteTitle'      => __( 'Your details for the quote', 'boxmetric-moving-storage-volume-calculator' ),
+			'quoteHelp'       => __( 'Your list is saved. Add your contact and moving details, then send your request. You can go back to your list without losing anything you type here.', 'boxmetric-moving-storage-volume-calculator' ),
+			/* translators: 1: this step, 2: number of steps. */
+			'stepOf'          => __( 'Step %1$d of %2$d', 'boxmetric-moving-storage-volume-calculator' ),
+			'ctaReady'        => __( 'Your list is ready. Next, add your moving and contact details.', 'boxmetric-moving-storage-volume-calculator' ),
+			'ctaEmpty'        => __( 'Add at least one item to continue to your quote.', 'boxmetric-moving-storage-volume-calculator' ),
+			'submitQuote'     => __( 'Send my quote request', 'boxmetric-moving-storage-volume-calculator' ),
+			'chooseFloor'     => __( 'Choose a floor…', 'boxmetric-moving-storage-volume-calculator' ),
+			'chooseParking'   => __( 'Choose parking…', 'boxmetric-moving-storage-volume-calculator' ),
 			'name'            => __( 'Full name', 'boxmetric-moving-storage-volume-calculator' ),
 			'email'           => __( 'Email', 'boxmetric-moving-storage-volume-calculator' ),
 			'phone'           => __( 'Phone', 'boxmetric-moving-storage-volume-calculator' ),

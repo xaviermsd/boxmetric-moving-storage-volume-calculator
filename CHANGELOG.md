@@ -4,6 +4,20 @@ All notable changes to BoxMetric are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-11-30
+
+### Changed
+
+- The quote journey is two clear steps: build the list, then add contact and moving details. No name, email or phone is needed to use the calculator.
+- The summary button is always active. A note under it says what comes next, or that the list needs at least one item, instead of a greyed-out button.
+- "Step 1 of 2" and "Step 2 of 2" labels, a clearer details heading, and a final "Send my quote request" button.
+- Floor and parking dropdowns show "Choose a floor..." and "Choose parking...".
+
+### Fixed
+
+- Quote form fields, the floor and parking dropdowns above all, could lose their border, background and text when a theme or page builder restyled every select on the page. The form now keeps a clear box with readable text in every theme, with a stronger border that meets the 3:1 contrast guideline.
+- A double click on the send button could start a second request. The quote journey now runs on a small state machine (assets/js/quote-state.js) that refuses a second send while one is on its way.
+
 ## [1.0.1] - 2026-11-12
 
 ### Changed
