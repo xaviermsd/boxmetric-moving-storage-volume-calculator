@@ -3352,7 +3352,22 @@
 	/* Boot                                                                 */
 	/* ------------------------------------------------------------------ */
 
+	/**
+	 * Our sizes use --msvcalc-rem, which is 1rem by default so a visitor's own
+	 * browser text size still counts. Some themes shrink the page's root font
+	 * (html { font-size: 62.5% }), which would make all our text tiny. In that
+	 * case we size from 16px instead.
+	 */
+	function fixRootSize() {
+		const html = document.documentElement;
+		const size = parseFloat( window.getComputedStyle( html ).fontSize ) || 16;
+		if ( size < 14 ) {
+			html.style.setProperty( '--msvcalc-rem', '16px' );
+		}
+	}
+
 	function boot() {
+		fixRootSize();
 		Array.prototype.forEach.call( document.querySelectorAll( '.msvcalc[data-msvcalc]' ), function ( root ) {
 			if ( root.msvcalc ) {
 				return;

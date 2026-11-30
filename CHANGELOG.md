@@ -4,6 +4,24 @@ All notable changes to BoxMetric are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2026-11-30
+
+### Fixed
+
+Theme compatibility. Found with a new "torture" test theme that combines the most aggressive global rules we see on real sites:
+
+- `html { font-size: 62.5% }` shrank every BoxMetric size. Sizes now use `--msvcalc-rem`, which is `1rem` unless the root font is under 14px, then 16px. A visitor's own browser text size still applies.
+- `svg { fill: currentColor }` filled our line icons. Our icons always draw unfilled.
+- `li`, `details`/`summary`, `strong`, `aside`, `h1`-`h6`, `label`, `legend`, `fieldset`, `p` and `a` rules (bullets, bars, red bold, sidebar boxes, uppercase headings and labels, block labels) leaked in. Zero-specificity `:where()` resets inside `.msvcalc` clear them while our own class rules still win.
+- `input[type="number"]` rules made the quantity box tall and grey. It is locked to our size and look.
+- `input[type="search"] { margin-bottom: 20px }` pushed the search box down. Its margin is locked.
+- `body { letter-spacing: .03em }` made item names, plan notes and consent text wrap. The calculator keeps the font's own spacing.
+- `button:hover, button:focus { background: #000; color: #fff }` made chips white on white and "Start over" and "Back to my items" hard to read. They keep our colours on hover, focus and tap.
+
+### Changed
+
+- The "+8 more" chip text is a little darker for better contrast.
+
 ## [1.0.4] - 2026-11-30
 
 ### Fixed

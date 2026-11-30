@@ -4,7 +4,7 @@ Tags: moving calculator, moving company, volume calculator, moving quote, remova
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,6 +163,17 @@ By default your settings, items and quote requests are kept, in case you reinsta
 
 == Changelog ==
 
+= 1.0.5 =
+* Works cleanly with even more themes. We tested BoxMetric against themes that restyle almost everything on the page, and it now keeps its own look in all of them:
+* Text stays at its normal size on themes that shrink the page font (the common 62.5% setting). A visitor's own browser text size is still respected.
+* Icons stay as clear line drawings instead of filling in solid.
+* "Your list" rows stay on one line with no bullet dots, and the fold-out headers ("How many boxes do I need?", "Your list") lose any theme bars.
+* Totals, vehicle names and headings keep our colours, font and case. Form labels stay readable instead of tiny capitals.
+* The summary panel no longer picks up sidebar boxes, and the quantity box between - and + keeps its size.
+* Chips, "Start over" and "Back to my items" stay readable on themes that recolour buttons on hover or tap.
+* Wide theme letter spacing no longer makes item names and labels wrap, and the search box sits in its place.
+* The "+8 more" chip is a little darker so it is easier to read.
+
 = 1.0.4 =
 * Works cleanly with more themes. Some themes restyle every checkbox, button and dropdown on the page, and that leaked into the calculator. BoxMetric now keeps its own look:
 * Tick boxes ("There is a lift", extra services, consent) sit in the right place, show one box, and tick on the first tap.
@@ -191,6 +202,9 @@ By default your settings, items and quote requests are kept, in case you reinsta
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Theme compatibility: text size, icons, lists, headings, labels and hover colours keep BoxMetric's own look in every theme.
 
 = 1.0.4 =
 Better theme compatibility: tick boxes, the icon picker and phone buttons keep their look in every theme.

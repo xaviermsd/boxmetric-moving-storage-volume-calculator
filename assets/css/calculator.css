@@ -10,6 +10,9 @@
 /* ------------------------------------------------------------------ */
 
 .msvcalc {
+	/* Wide theme letter spacing makes our tight labels wrap; keep the font's own spacing. */
+	letter-spacing: normal;
+	word-spacing: normal;
 	--msvcalc-accent: #0fb5ba;
 	--msvcalc-accent-2: #84cc16;
 	--msvcalc-radius: 16px;
@@ -145,6 +148,145 @@
 	overflow: visible;
 }
 
+/*
+ * More theme rules that reach into the calculator. Most themes style plain
+ * elements site-wide (svg, li::before, summary, strong, aside, headings,
+ * labels, links). :where() keeps these resets at one class of weight, so they
+ * beat a theme's plain element rules while our own design rules below still win.
+ */
+
+/* Line icons stay lines (themes often set svg { fill: currentColor }). */
+.msvcalc .msvcalc-icon {
+	fill: none;
+}
+
+.msvcalc :where(svg:not(.msvcalc-icon)) {
+	fill: initial;
+}
+
+/* Lists: no theme bullets, markers or spacing. */
+.msvcalc :where(li) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: none;
+	border: 0;
+}
+
+.msvcalc :where(li)::before,
+.msvcalc :where(li)::after {
+	content: none;
+}
+
+.msvcalc :where(li)::marker {
+	content: none;
+}
+
+/* Fold-out headers. */
+.msvcalc :where(details) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.msvcalc :where(summary) {
+	display: block;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+.msvcalc :where(summary)::-webkit-details-marker {
+	display: none;
+}
+
+.msvcalc :where(summary)::before,
+.msvcalc :where(summary)::after {
+	content: none;
+}
+
+/* Bold text, small text and emphasis keep our colours. */
+.msvcalc :where(strong, b) {
+	color: inherit;
+	font-weight: 700;
+}
+
+.msvcalc :where(small, em) {
+	color: inherit;
+	text-transform: none;
+	letter-spacing: inherit;
+}
+
+/* The summary panel is an <aside>: no theme sidebar box. */
+.msvcalc :where(aside) {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+
+/* Headings, paragraphs and labels: our font, size and case. */
+.msvcalc :where(h1, h2, h3, h4, h5, h6) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-family: inherit;
+	font-style: normal;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+.msvcalc :where(h1, h2, h3, h4, h5, h6)::before,
+.msvcalc :where(h1, h2, h3, h4, h5, h6)::after {
+	content: none;
+}
+
+.msvcalc :where(p) {
+	margin: 0;
+}
+
+.msvcalc :where(label, legend) {
+	display: revert;
+	float: none;
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+.msvcalc :where(fieldset) {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+/* Links keep our colour. */
+.msvcalc :where(a) {
+	color: inherit;
+	text-decoration: none;
+	box-shadow: none;
+	border-bottom: 0;
+}
+
 .msvcalc :focus-visible {
 	outline: 2px solid var(--msvcalc-accent);
 	outline-offset: 2px;
@@ -192,8 +334,8 @@
 }
 
 .msvcalc__title {
-	font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem) !important;
-	font-size: clamp(1.25rem, 0.95rem + 2.2cqi, 2rem) !important;
+	font-size: clamp(calc(1.4 * var(--msvcalc-rem, 1rem)), calc(1.1 * var(--msvcalc-rem, 1rem)) + 1.2vw, calc(2 * var(--msvcalc-rem, 1rem))) !important;
+	font-size: clamp(calc(1.25 * var(--msvcalc-rem, 1rem)), calc(0.95 * var(--msvcalc-rem, 1rem)) + 2.2cqi, calc(2 * var(--msvcalc-rem, 1rem))) !important;
 	line-height: 1.15 !important;
 	font-weight: 700 !important;
 	letter-spacing: -0.02em !important;
@@ -201,7 +343,7 @@
 
 .msvcalc__intro {
 	margin-top: 6px !important;
-	font-size: clamp(0.875rem, 0.8rem + 0.45cqi, 1.0625rem) !important;
+	font-size: clamp(calc(0.875 * var(--msvcalc-rem, 1rem)), calc(0.8 * var(--msvcalc-rem, 1rem)) + 0.45cqi, calc(1.0625 * var(--msvcalc-rem, 1rem))) !important;
 	line-height: 1.5 !important;
 	color: var(--msvcalc-muted);
 	max-width: 62ch;
@@ -266,11 +408,12 @@
 .msvcalc__presets .msvcalc__chip--more {
 	display: none;
 	border-style: dashed !important;
-	color: var(--msvcalc-accent) !important;
+	/* Slightly deeper than the accent so the small label stays easy to read on white. */
+	color: color-mix(in srgb, var(--msvcalc-accent) 60%, var(--msvcalc-text)) !important;
 }
 
 .msvcalc__label {
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -286,7 +429,9 @@
 	border-radius: 999px !important;
 	border: 1px solid var(--msvcalc-line) !important;
 	background: var(--msvcalc-card) !important;
-	font-size: 0.875rem;
+	/* Our own text colour, so a theme's button:hover / :focus colour can't blank it. */
+	color: var(--msvcalc-text) !important;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	font-weight: 600;
 	transition: transform var(--msvcalc-fast) var(--msvcalc-ease), border-color var(--msvcalc-fast), background var(--msvcalc-fast), box-shadow var(--msvcalc-fast);
 }
@@ -445,7 +590,7 @@
 	padding: 6px 12px !important;
 	border-radius: 999px !important;
 	font-weight: 700;
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-muted) !important;
 	transition: color var(--msvcalc-med) var(--msvcalc-ease);
 }
@@ -480,7 +625,7 @@
 	border: 1.5px solid color-mix(in srgb, var(--msvcalc-danger) 35%, var(--msvcalc-line)) !important;
 	background: var(--msvcalc-card) !important;
 	color: var(--msvcalc-text) !important;
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	white-space: nowrap;
 	box-shadow: 0 1px 2px rgba(6, 16, 25, 0.06);
@@ -492,14 +637,16 @@
 }
 
 .msvcalc__ghost:hover,
-.msvcalc__ghost:focus-visible {
+.msvcalc__ghost:focus,
+.msvcalc__ghost:active {
 	color: #ffffff !important;
 	border-color: var(--msvcalc-danger) !important;
 	background: var(--msvcalc-danger) !important;
 }
 
 .msvcalc__ghost:hover .msvcalc-icon,
-.msvcalc__ghost:focus-visible .msvcalc-icon {
+.msvcalc__ghost:focus .msvcalc-icon,
+.msvcalc__ghost:active .msvcalc-icon {
 	color: #ffffff;
 }
 
@@ -551,12 +698,13 @@
 .msvcalc .msvcalc__search-input {
 	width: 100%;
 	height: 50px;
+	margin: 0 !important;
 	padding: 0 48px 0 46px;
 	border-radius: 999px;
 	border: 1px solid var(--msvcalc-line);
 	background: var(--msvcalc-card);
 	color: var(--msvcalc-text);
-	font-size: 1rem;
+	font-size: var(--msvcalc-rem, 1rem);
 	transition: border-color var(--msvcalc-fast), box-shadow var(--msvcalc-fast);
 	-webkit-appearance: none;
 	appearance: none;
@@ -608,7 +756,7 @@
 
 .msvcalc__results-count {
 	margin-bottom: 10px !important;
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-muted);
 }
 
@@ -676,14 +824,14 @@
 }
 
 .msvcalc__group-name {
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	text-wrap: balance;
 	overflow-wrap: anywhere;
 }
 
 .msvcalc__group-meta {
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-muted);
 }
 
@@ -712,7 +860,7 @@
 	min-width: 20px;
 	height: 20px;
 	padding: 0 5px;
-	font-size: 0.7rem;
+	font-size: calc(0.7 * var(--msvcalc-rem, 1rem));
 	line-height: 20px;
 }
 
@@ -806,7 +954,7 @@
 	border: 1px solid var(--msvcalc-line) !important;
 	background: var(--msvcalc-card) !important;
 	color: var(--msvcalc-text) !important;
-	font-size: 0.9rem;
+	font-size: calc(0.9 * var(--msvcalc-rem, 1rem));
 	font-weight: 600;
 	white-space: nowrap;
 	scroll-snap-align: start;
@@ -848,7 +996,7 @@
 	height: 22px;
 	padding: 0 6px;
 	border-radius: 999px;
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	line-height: 22px;
 	text-align: center;
 	font-weight: 700;
@@ -904,7 +1052,7 @@
 	.msvcalc__tab {
 		gap: 6px;
 		padding: 4px 10px 4px 4px !important;
-		font-size: 0.82rem;
+		font-size: calc(0.82 * var(--msvcalc-rem, 1rem));
 	}
 
 	.msvcalc__tab-icon {
@@ -923,7 +1071,7 @@
 	}
 
 	.msvcalc__group-name {
-		font-size: 0.82rem;
+		font-size: calc(0.82 * var(--msvcalc-rem, 1rem));
 	}
 
 	.msvcalc__group-meta {
@@ -955,13 +1103,13 @@
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	font-size: 1.15rem !important;
+	font-size: calc(1.15 * var(--msvcalc-rem, 1rem)) !important;
 	font-weight: 700 !important;
 	line-height: 1.2 !important;
 }
 
 .msvcalc__room-total {
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	color: var(--msvcalc-accent);
 	font-variant-numeric: tabular-nums;
@@ -1048,14 +1196,14 @@
 
 .msvcalc__card-name {
 	font-weight: 600;
-	font-size: 0.95rem;
+	font-size: calc(0.95 * var(--msvcalc-rem, 1rem));
 	line-height: 1.25;
 	overflow-wrap: anywhere;
 }
 
 .msvcalc__card-vol,
 .msvcalc__card-room {
-	font-size: 0.8rem;
+	font-size: calc(0.8 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-muted);
 	font-variant-numeric: tabular-nums;
 }
@@ -1122,6 +1270,16 @@
 	font-variant-numeric: tabular-nums;
 	-moz-appearance: textfield;
 	appearance: textfield;
+	/* Themes style every number field (height, margin, grey box); keep the stepper's box. */
+	margin: 0 !important;
+	min-height: 0 !important;
+	max-width: none;
+	box-shadow: none !important;
+	border: 0 !important;
+	background: transparent !important;
+	font-size: inherit !important;
+	line-height: normal !important;
+	color: inherit;
 }
 
 .msvcalc .msvcalc__qty::-webkit-outer-spin-button,
@@ -1160,7 +1318,7 @@
 	}
 
 	.msvcalc__card-name {
-		font-size: 0.9rem;
+		font-size: calc(0.9 * var(--msvcalc-rem, 1rem));
 	}
 }
 
@@ -1189,7 +1347,7 @@
 	padding: 10px 16px !important;
 	border-radius: 999px !important;
 	font-weight: 700;
-	font-size: 0.9rem;
+	font-size: calc(0.9 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-accent) !important;
 	background: var(--msvcalc-soft) !important;
 	transition: background var(--msvcalc-fast);
@@ -1250,7 +1408,7 @@
 .msvcalc__box-summary small,
 .msvcalc__custom-summary small {
 	color: var(--msvcalc-muted);
-	font-size: 0.85rem;
+	font-size: calc(0.85 * var(--msvcalc-rem, 1rem));
 }
 
 .msvcalc__box-summary > .msvcalc-icon,
@@ -1296,7 +1454,7 @@
 
 .msvcalc__box-label {
 	margin: 0 0 6px !important;
-	font-size: 0.85rem;
+	font-size: calc(0.85 * var(--msvcalc-rem, 1rem));
 	font-weight: 600;
 }
 
@@ -1317,7 +1475,7 @@
 	border-radius: 9px !important;
 	background: transparent !important;
 	color: var(--msvcalc-text) !important;
-	font-size: 0.82rem;
+	font-size: calc(0.82 * var(--msvcalc-rem, 1rem));
 	font-weight: 600;
 	line-height: 1.25;
 	text-align: center;
@@ -1333,7 +1491,7 @@
 
 	.msvcalc .msvcalc__segment {
 		padding: 7px 3px !important;
-		font-size: 0.75rem;
+		font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	}
 }
 
@@ -1360,7 +1518,7 @@
 
 .msvcalc__box-total {
 	margin: 0 !important;
-	font-size: 1.15rem;
+	font-size: calc(1.15 * var(--msvcalc-rem, 1rem));
 	font-weight: 800;
 }
 
@@ -1376,7 +1534,7 @@
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 }
 
 .msvcalc__box-counts strong {
@@ -1443,7 +1601,7 @@
 	border-radius: 14px;
 	background: var(--msvcalc-text);
 	color: var(--msvcalc-bg);
-	font-size: 0.9rem;
+	font-size: calc(0.9 * var(--msvcalc-rem, 1rem));
 	box-shadow: 0 18px 40px -16px rgba(6, 16, 25, 0.6);
 	transform: translateX(-50%);
 	animation: msvcalc-toast-in var(--msvcalc-med) var(--msvcalc-spring);
@@ -1599,7 +1757,7 @@
 .msvcalc__custom-form .msvcalc__error {
 	grid-column: 1 / -1;
 	color: var(--msvcalc-danger);
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 }
 
 .msvcalc__custom-list {
@@ -1729,7 +1887,7 @@
 .msvcalc__picker-chips .msvcalc__chip {
 	flex: 0 1 auto;
 	padding: 4px 9px !important;
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	white-space: nowrap;
 }
 
@@ -1745,7 +1903,7 @@
 	background: var(--msvcalc-card) !important;
 	border: 1px solid var(--msvcalc-line) !important;
 	border-radius: 999px !important;
-	font-size: 0.75rem !important;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem)) !important;
 	font-weight: 500 !important;
 	line-height: 1.2 !important;
 	text-transform: none !important;
@@ -1860,13 +2018,13 @@
 
 .msvcalc__field > label,
 .msvcalc__field > span {
-	font-size: 0.85rem;
+	font-size: calc(0.85 * var(--msvcalc-rem, 1rem));
 	font-weight: 600;
 }
 
 .msvcalc label.msvcalc__field > span,
 .msvcalc .msvcalc__field--icon > span {
-	font-size: 0.8rem;
+	font-size: calc(0.8 * var(--msvcalc-rem, 1rem));
 	font-weight: 600;
 	color: var(--msvcalc-muted);
 }
@@ -1884,7 +2042,7 @@
 	border: 1px solid var(--msvcalc-line);
 	background: var(--msvcalc-card);
 	color: var(--msvcalc-text);
-	font-size: 1rem;
+	font-size: var(--msvcalc-rem, 1rem);
 	line-height: 1.3;
 	transition: border-color var(--msvcalc-fast), box-shadow var(--msvcalc-fast);
 }
@@ -1964,7 +2122,7 @@
 	min-height: 48px !important;
 	margin: 0 !important;
 	padding: 12px 14px !important;
-	font-size: 1rem !important;
+	font-size: var(--msvcalc-rem, 1rem) !important;
 	font-weight: 400 !important;
 	line-height: 1.4 !important;
 	text-indent: 0 !important;
@@ -2052,7 +2210,7 @@
 /* Step labels: "Step 1 of 2" in the summary, "Step 2 of 2" on the details. */
 .msvcalc .msvcalc__journey-step {
 	margin: 0 0 4px;
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -2067,7 +2225,7 @@
 /* Under the summary button: what happens next, or what is missing. */
 .msvcalc__cta-note {
 	margin: 0;
-	font-size: 0.8rem;
+	font-size: calc(0.8 * var(--msvcalc-rem, 1rem));
 	line-height: 1.45;
 	color: #c9d8e3;
 }
@@ -2088,7 +2246,7 @@
 
 .msvcalc__field-error {
 	min-height: 0;
-	font-size: 0.8rem;
+	font-size: calc(0.8 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-danger);
 }
 
@@ -2097,7 +2255,7 @@
 }
 
 .msvcalc__help {
-	font-size: 0.8rem;
+	font-size: calc(0.8 * var(--msvcalc-rem, 1rem));
 }
 
 .msvcalc__button {
@@ -2110,7 +2268,7 @@
 	padding: 12px 20px !important;
 	border-radius: 999px !important;
 	font-weight: 700;
-	font-size: 0.95rem;
+	font-size: calc(0.95 * var(--msvcalc-rem, 1rem));
 	white-space: nowrap;
 	overflow: hidden;
 	isolation: isolate;
@@ -2235,7 +2393,7 @@
 }
 
 .msvcalc__summary-head h3 {
-	font-size: 0.75rem !important;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem)) !important;
 	font-weight: 700 !important;
 	letter-spacing: 0.16em !important;
 	text-transform: uppercase !important;
@@ -2301,7 +2459,7 @@
 }
 
 .msvcalc__eyebrow {
-	font-size: 0.8rem;
+	font-size: calc(0.8 * var(--msvcalc-rem, 1rem));
 	color: #a9bdcc;
 	font-weight: 600;
 }
@@ -2315,7 +2473,7 @@
 }
 
 .msvcalc__total-number {
-	font-size: clamp(2.2rem, 1.8rem + 1.6vw, 2.9rem);
+	font-size: clamp(calc(2.2 * var(--msvcalc-rem, 1rem)), calc(1.8 * var(--msvcalc-rem, 1rem)) + 1.6vw, calc(2.9 * var(--msvcalc-rem, 1rem)));
 	font-weight: 800;
 	letter-spacing: -0.03em;
 	font-variant-numeric: tabular-nums;
@@ -2326,13 +2484,13 @@
 }
 
 .msvcalc__total-unit {
-	font-size: 1.15rem;
+	font-size: calc(1.15 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	color: #a9bdcc;
 }
 
 .msvcalc__total-alt {
-	font-size: 0.85rem;
+	font-size: calc(0.85 * var(--msvcalc-rem, 1rem));
 	color: #a9bdcc;
 	font-variant-numeric: tabular-nums;
 }
@@ -2359,12 +2517,12 @@
 }
 
 .msvcalc__stat span {
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	color: #a9bdcc;
 }
 
 .msvcalc__stat strong {
-	font-size: 1.05rem;
+	font-size: calc(1.05 * var(--msvcalc-rem, 1rem));
 	font-variant-numeric: tabular-nums;
 }
 
@@ -2454,7 +2612,7 @@
 }
 
 .msvcalc__fit-label {
-	font-size: 0.72rem;
+	font-size: calc(0.72 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -2462,12 +2620,12 @@
 }
 
 .msvcalc__fit-name {
-	font-size: 0.95rem;
+	font-size: calc(0.95 * var(--msvcalc-rem, 1rem));
 	line-height: 1.3;
 }
 
 .msvcalc__fit-note {
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	color: #a9bdcc;
 }
 
@@ -2496,7 +2654,7 @@
 
 .msvcalc__fit-pct {
 	margin-top: 3px;
-	font-size: 0.72rem;
+	font-size: calc(0.72 * var(--msvcalc-rem, 1rem));
 	color: #a9bdcc;
 	font-variant-numeric: tabular-nums;
 }
@@ -2509,7 +2667,7 @@
 	border-radius: var(--msvcalc-r-sm);
 	background: rgba(255, 255, 255, 0.05);
 	color: #a9bdcc;
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 }
 
 .msvcalc__empty .msvcalc-icon {
@@ -2538,7 +2696,7 @@
 	padding: 10px 14px;
 	cursor: pointer;
 	font-weight: 700;
-	font-size: 0.9rem;
+	font-size: calc(0.9 * var(--msvcalc-rem, 1rem));
 	list-style: none;
 }
 
@@ -2562,7 +2720,7 @@
 	min-width: 26px;
 	padding: 1px 8px;
 	border-radius: 999px;
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	text-align: center;
 	background: var(--msvcalc-gradient);
 	color: var(--msvcalc-ink-on-accent);
@@ -2578,7 +2736,7 @@
 
 .msvcalc__list-room {
 	padding: 8px 0 2px;
-	font-size: 0.7rem;
+	font-size: calc(0.7 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
@@ -2591,7 +2749,7 @@
 	align-items: center;
 	gap: 6px;
 	padding: 3px 0;
-	font-size: 0.85rem;
+	font-size: calc(0.85 * var(--msvcalc-rem, 1rem));
 	animation: msvcalc-rise var(--msvcalc-fast) var(--msvcalc-ease);
 }
 
@@ -2631,7 +2789,7 @@
 }
 
 .msvcalc__note {
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	color: #a9bdcc;
 	line-height: 1.45;
 }
@@ -2654,8 +2812,12 @@
 	gap: 8px;
 	margin-bottom: 14px !important;
 	font-weight: 600;
-	font-size: 0.9rem;
+	font-size: calc(0.9 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-muted) !important;
+	/* No box of its own: keep themes from painting one on hover or tap. */
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
 	transition: color var(--msvcalc-fast);
 }
 
@@ -2679,7 +2841,7 @@
 }
 
 .msvcalc__quote-title {
-	font-size: 1.4rem !important;
+	font-size: calc(1.4 * var(--msvcalc-rem, 1rem)) !important;
 	font-weight: 700 !important;
 	letter-spacing: -0.01em !important;
 	margin-bottom: 4px !important;
@@ -2720,7 +2882,7 @@
 	border-radius: var(--msvcalc-r-sm);
 	border: 1px solid var(--msvcalc-line);
 	background: color-mix(in srgb, var(--msvcalc-soft) 55%, var(--msvcalc-card));
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-muted);
 }
 
@@ -2771,7 +2933,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	font-size: 0.85rem;
+	font-size: calc(0.85 * var(--msvcalc-rem, 1rem));
 	cursor: pointer;
 }
 
@@ -2877,7 +3039,7 @@
 .msvcalc__fieldset legend {
 	margin-bottom: 8px;
 	padding: 0;
-	font-size: 0.85rem;
+	font-size: calc(0.85 * var(--msvcalc-rem, 1rem));
 	font-weight: 600;
 }
 
@@ -2967,7 +3129,7 @@
 }
 
 .msvcalc__form-status {
-	font-size: 0.9rem;
+	font-size: calc(0.9 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-danger);
 }
 
@@ -2990,7 +3152,7 @@
 }
 
 .msvcalc__done h3 {
-	font-size: 1.5rem !important;
+	font-size: calc(1.5 * var(--msvcalc-rem, 1rem)) !important;
 	font-weight: 800 !important;
 }
 
@@ -3086,13 +3248,13 @@
 	}
 
 	.msvcalc__dock-total {
-		font-size: 1.1rem;
+		font-size: calc(1.1 * var(--msvcalc-rem, 1rem));
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
 
 	.msvcalc__dock-count {
-		font-size: 0.75rem;
+		font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 		color: #a9bdcc;
 	}
 
@@ -3216,7 +3378,7 @@
 	.msvcalc__presets .msvcalc__chip {
 		gap: 5px;
 		padding: 7px 6px !important;
-		font-size: 0.8rem;
+		font-size: calc(0.8 * var(--msvcalc-rem, 1rem));
 	}
 
 	.msvcalc__form-grid {
@@ -3715,7 +3877,7 @@ html.msvcalc-lock body {
 }
 
 .msvcalc__loading-text {
-	font-size: 0.9375rem;
+	font-size: calc(0.9375 * var(--msvcalc-rem, 1rem));
 	letter-spacing: 0.01em;
 }
 
@@ -3810,7 +3972,7 @@ html.msvcalc-lock body {
 
 .msvcalc .msvcalc__share-title {
 	margin: 0 !important;
-	font-size: 1.125rem !important;
+	font-size: calc(1.125 * var(--msvcalc-rem, 1rem)) !important;
 	font-weight: 800 !important;
 	line-height: 1.3 !important;
 	color: var(--msvcalc-text) !important;
@@ -3818,7 +3980,7 @@ html.msvcalc-lock body {
 
 .msvcalc__share-sub {
 	margin: 2px 0 0 !important;
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	color: var(--msvcalc-muted);
 }
 
@@ -3829,7 +3991,7 @@ html.msvcalc-lock body {
 .msvcalc__share-label {
 	display: block;
 	margin-bottom: 6px;
-	font-size: 0.8125rem;
+	font-size: calc(0.8125 * var(--msvcalc-rem, 1rem));
 	font-weight: 600;
 	color: var(--msvcalc-muted);
 }
@@ -3849,7 +4011,7 @@ html.msvcalc-lock body {
 	border: 1px solid var(--msvcalc-line) !important;
 	background: var(--msvcalc-surface) !important;
 	color: var(--msvcalc-text) !important;
-	font-size: 0.875rem !important;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem)) !important;
 	text-overflow: ellipsis;
 }
 
@@ -3888,7 +4050,7 @@ html.msvcalc-lock body {
 	background: var(--msvcalc-card) !important;
 	color: var(--msvcalc-text) !important;
 	font: inherit;
-	font-size: 0.8125rem !important;
+	font-size: calc(0.8125 * var(--msvcalc-rem, 1rem)) !important;
 	font-weight: 600;
 	text-decoration: none !important;
 	cursor: pointer;
@@ -3914,7 +4076,7 @@ html.msvcalc-lock body {
 
 .msvcalc__share-help {
 	margin: 14px 0 0 !important;
-	font-size: 0.8125rem;
+	font-size: calc(0.8125 * var(--msvcalc-rem, 1rem));
 	line-height: 1.5;
 	color: var(--msvcalc-muted);
 }
@@ -3950,7 +4112,7 @@ html.msvcalc-lock body {
 	.msvcalc .msvcalc__share-option {
 		gap: 6px;
 		padding: 12px 4px !important;
-		font-size: 0.75rem !important;
+		font-size: calc(0.75 * var(--msvcalc-rem, 1rem)) !important;
 		text-align: center;
 	}
 
@@ -3993,12 +4155,12 @@ html.msvcalc-lock body {
 	}
 
 	.msvcalc__dock-total {
-		font-size: 1rem;
+		font-size: var(--msvcalc-rem, 1rem);
 	}
 
 	.msvcalc__dock .msvcalc__button {
 		padding: 10px 12px !important;
-		font-size: 0.875rem;
+		font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	}
 }
 
@@ -4355,7 +4517,7 @@ html.msvcalc-lock body {
 }
 
 .msvcalc__custom-summary strong {
-	font-size: 1.05rem;
+	font-size: calc(1.05 * var(--msvcalc-rem, 1rem));
 }
 
 .msvcalc__custom-summary > .msvcalc-icon {
@@ -4411,7 +4573,7 @@ html.msvcalc-lock body {
 
 .msvcalc__done-recap dt {
 	margin: 0;
-	font-size: 0.75rem;
+	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
@@ -4420,7 +4582,7 @@ html.msvcalc-lock body {
 
 .msvcalc__done-recap dd {
 	margin: 2px 0 0 !important;
-	font-size: 1.05rem;
+	font-size: calc(1.05 * var(--msvcalc-rem, 1rem));
 	font-weight: 800;
 	color: var(--msvcalc-text);
 }
@@ -4536,7 +4698,7 @@ html.msvcalc-lock body {
 	height: 22px;
 	padding: 0 6px;
 	border-radius: 999px;
-	font-size: 0.72rem;
+	font-size: calc(0.72 * var(--msvcalc-rem, 1rem));
 	font-weight: 800;
 	line-height: 22px;
 	font-variant-numeric: tabular-nums;
@@ -4688,7 +4850,7 @@ html.msvcalc-lock body {
 	padding: 6px 14px;
 	border-radius: 999px;
 	color: #f2fbff;
-	font-size: 0.875rem;
+	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	background: #061019;
 	box-shadow: 0 10px 24px -12px rgba(6, 16, 25, 0.6);
 }
