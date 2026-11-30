@@ -143,6 +143,8 @@ final class MSVCalc_Admin {
 		if ( self::SETTINGS_SLUG === $page ) {
 			wp_enqueue_style( 'wp-color-picker' );
 			wp_enqueue_script( 'wp-color-picker' );
+			wp_enqueue_media();
+			wp_enqueue_script( 'msvcalc-colors', MSVCALC_URL . 'assets/js/colors.js', array(), MSVCALC_VERSION, true );
 		}
 
 		if ( self::MENU_SLUG === $page ) {
@@ -152,6 +154,12 @@ final class MSVCalc_Admin {
 		$data = array(
 			'i18n' => self::editor_strings(),
 		);
+
+		if ( self::SETTINGS_SLUG === $page ) {
+			$data['colorNotes'] = MSVCalc_Colors::note_strings();
+			$data['logoTitle']  = __( 'Choose your logo', 'boxmetric-moving-storage-volume-calculator' );
+			$data['logoButton'] = __( 'Use this logo', 'boxmetric-moving-storage-volume-calculator' );
+		}
 
 		if ( self::ITEMS_SLUG === $page ) {
 			$data['catalogue']  = MSVCalc_Catalogue::get();
@@ -294,7 +302,7 @@ final class MSVCalc_Admin {
 						<code id="msvcalc-shortcode">[<?php echo esc_html( MSVCalc_Frontend::SHORTCODE ); ?>]</code>
 						<button type="button" class="button" data-msvcalc-copy="#msvcalc-shortcode"><?php esc_html_e( 'Copy', 'boxmetric-moving-storage-volume-calculator' ); ?></button>
 					</div>
-					<p class="msvcalc-muted"><?php esc_html_e( 'Optional attributes: units="m3" or "ft3", theme="light", "dark" or "auto", quote="no" to hide the quote form, title="…", intro="…", accent="#0fb5ba".', 'boxmetric-moving-storage-volume-calculator' ); ?></p>
+					<p class="msvcalc-muted"><?php esc_html_e( 'Optional attributes: units="m3" or "ft3", theme="light", "dark" or "auto", quote="no" to hide the quote form, title="…", intro="…", accent="#0fb5ba" for the main colour, accent2="#84cc16" for the gradient colour.', 'boxmetric-moving-storage-volume-calculator' ); ?></p>
 				</div>
 				<div class="msvcalc-card">
 					<h2><?php esc_html_e( 'Make it yours', 'boxmetric-moving-storage-volume-calculator' ); ?></h2>
@@ -379,8 +387,12 @@ final class MSVCalc_Admin {
 					'auto'  => __( 'Follow the visitor\'s device', 'boxmetric-moving-storage-volume-calculator' ),
 				),
 			),
-			'accent'              => array( 'look', __( 'Main colour', 'boxmetric-moving-storage-volume-calculator' ), 'color' ),
+			'accent'              => array( 'look', __( 'Main colour', 'boxmetric-moving-storage-volume-calculator' ), 'color', __( 'Your brand colour. Used in the calculator, the quote emails, the printout, the PDF report and the Excel export.', 'boxmetric-moving-storage-volume-calculator' ) ),
+			'gradient'            => array( 'look', __( 'Gradient', 'boxmetric-moving-storage-volume-calculator' ), 'checkbox', __( 'Blend the main colour into a second colour. Untick for one solid colour.', 'boxmetric-moving-storage-volume-calculator' ) ),
 			'accent_2'            => array( 'look', __( 'Gradient colour', 'boxmetric-moving-storage-volume-calculator' ), 'color', __( 'Blended with the main colour in buttons, the total and the fill bars.', 'boxmetric-moving-storage-volume-calculator' ) ),
+			'background'          => array( 'look', __( 'Background colour', 'boxmetric-moving-storage-volume-calculator' ), 'color', __( 'Optional. The calculator background in light mode, to match your page. Leave empty for white.', 'boxmetric-moving-storage-volume-calculator' ) ),
+			'preview'             => array( 'look', __( 'Preview', 'boxmetric-moving-storage-volume-calculator' ), 'preview' ),
+			'logo'                => array( 'look', __( 'Logo', 'boxmetric-moving-storage-volume-calculator' ), 'image', __( 'Optional. Shown at the top of the quote emails, the printout and the PDF report. A wide logo on a transparent or white background works best.', 'boxmetric-moving-storage-volume-calculator' ) ),
 			'radius'              => array( 'look', __( 'Corner roundness', 'boxmetric-moving-storage-volume-calculator' ), 'number', 'px' ),
 			'animations'          => array( 'look', __( 'Animations', 'boxmetric-moving-storage-volume-calculator' ), 'checkbox', __( 'Use smooth transitions (always off for visitors who prefer reduced motion)', 'boxmetric-moving-storage-volume-calculator' ) ),
 			'quote_enabled'       => array( 'quote', __( 'Quote form', 'boxmetric-moving-storage-volume-calculator' ), 'checkbox', __( 'Let visitors send their inventory for a quote', 'boxmetric-moving-storage-volume-calculator' ) ),
@@ -433,10 +445,155 @@ final class MSVCalc_Admin {
 				array(
 					'key'       => $key,
 					'field'     => $field,
-					'label_for' => in_array( $field[2], array( 'checkbox' ), true ) ? null : 'msvcalc-field-' . $key,
+					'label_for' => in_array( $field[2], array( 'checkbox', 'preview' ), true ) ? null : 'msvcalc-field-' . $key,
 				)
 			);
 		}
+	}
+
+	/**
+	 * The active theme's colour palette, as unique hex colours (theme and custom only, not core's defaults).
+	 *
+	 * @return array<int, array{name: string, color: string}>
+	 */
+	private static function theme_palette(): array {
+		if ( ! function_exists( 'wp_get_global_settings' ) ) {
+			return array();
+		}
+		$sets = (array) wp_get_global_settings( array( 'color', 'palette' ) );
+		$out  = array();
+		foreach ( array( 'theme', 'custom' ) as $origin ) {
+			foreach ( (array) ( $sets[ $origin ] ?? array() ) as $entry ) {
+				$hex = MSVCalc_Colors::hex( (string) ( $entry['color'] ?? '' ) );
+				if ( '' !== $hex && ! isset( $out[ $hex ] ) ) {
+					$out[ $hex ] = array(
+						'name'  => (string) ( $entry['name'] ?? $hex ),
+						'color' => $hex,
+					);
+				}
+			}
+		}
+		return array_slice( array_values( $out ), 0, 16 );
+	}
+
+	/**
+	 * A suggested main and gradient colour from the theme palette: named brand slots
+	 * first, then the first two colours that are neither near white nor near black.
+	 *
+	 * @param array<int, array{name: string, color: string}> $palette Theme palette.
+	 * @return string[] Zero or two colours.
+	 */
+	private static function theme_pair( array $palette ): array {
+		$usable = array_values(
+			array_filter(
+				$palette,
+				static function ( array $entry ): bool {
+					$l = MSVCalc_Colors::luminance( $entry['color'] );
+					return $l > 0.02 && $l < 0.85;
+				}
+			)
+		);
+		if ( ! $usable ) {
+			return array();
+		}
+		$pick   = static function ( array $names ) use ( $usable ): string {
+			foreach ( $usable as $entry ) {
+				if ( in_array( sanitize_title( $entry['name'] ), $names, true ) ) {
+					return $entry['color'];
+				}
+			}
+			return '';
+		};
+		$main   = $pick( array( 'primary', 'accent', 'brand' ) );
+		$main   = '' !== $main ? $main : $usable[0]['color'];
+		$second = $pick( array( 'secondary', 'accent-2', 'tertiary' ) );
+		if ( '' === $second || $second === $main ) {
+			$second = '';
+			foreach ( $usable as $entry ) {
+				if ( $entry['color'] !== $main ) {
+					$second = $entry['color'];
+					break;
+				}
+			}
+		}
+		return array( $main, '' !== $second ? $second : $main );
+	}
+
+	/**
+	 * Swatches from the theme palette under a colour picker, and the one-click button under the main colour.
+	 *
+	 * @param string $key Setting key.
+	 */
+	private static function render_swatches( string $key ): void {
+		$palette = self::theme_palette();
+		if ( ! $palette ) {
+			return;
+		}
+		echo '<div class="msvcalc-swatches" role="group" aria-label="' . esc_attr__( 'Colours from your theme', 'boxmetric-moving-storage-volume-calculator' ) . '"><span class="msvcalc-swatches__label">' . esc_html__( 'From your theme:', 'boxmetric-moving-storage-volume-calculator' ) . '</span>';
+		foreach ( $palette as $entry ) {
+			printf(
+				'<button type="button" class="msvcalc-swatch" style="--msvcalc-swatch:%1$s" data-msvcalc-swatch="%1$s" data-msvcalc-for="%2$s" title="%3$s"><span class="screen-reader-text">%3$s</span></button>',
+				esc_attr( $entry['color'] ),
+				esc_attr( $key ),
+				esc_attr( $entry['name'] . ' ' . $entry['color'] )
+			);
+		}
+		echo '</div>';
+		$pair = self::theme_pair( $palette );
+		if ( 'accent' === $key && $pair ) {
+			printf(
+				'<p><button type="button" class="button" data-msvcalc-theme-pair="%1$s">%2$s</button></p>',
+				esc_attr( implode( ',', $pair ) ),
+				esc_html__( "Use my theme's colours", 'boxmetric-moving-storage-volume-calculator' )
+			);
+		}
+	}
+
+	/**
+	 * A small live preview of the brand colours in light and dark mode, with notes when we adjust them.
+	 */
+	private static function render_preview(): void {
+		list( $a, $b ) = MSVCalc_Colors::brand();
+		$notes         = MSVCalc_Colors::notes( $a, $b, (string) MSVCalc_Settings::get( 'background' ) );
+		$pane          = static function ( string $class, string $label ): void {
+			?>
+			<div class="msvcalc-brand-preview__pane <?php echo esc_attr( $class ); ?>">
+				<p class="msvcalc-brand-preview__mode"><?php echo esc_html( $label ); ?></p>
+				<div class="msvcalc-brand-preview__row">
+					<span class="msvcalc-brand-preview__tab is-on"><?php esc_html_e( 'Living room', 'boxmetric-moving-storage-volume-calculator' ); ?> <b>2</b></span>
+					<span class="msvcalc-brand-preview__tab"><?php esc_html_e( 'Kitchen', 'boxmetric-moving-storage-volume-calculator' ); ?></span>
+				</div>
+				<div class="msvcalc-brand-preview__item">
+					<span class="msvcalc-brand-preview__icon"><?php MSVCalc_Icons::render( 'sofa', 20 ); ?></span>
+					<span class="msvcalc-brand-preview__name"><?php esc_html_e( '3-seater sofa', 'boxmetric-moving-storage-volume-calculator' ); ?> <small>1.70 m³</small></span>
+					<span class="msvcalc-brand-preview__plus" aria-hidden="true">+</span>
+				</div>
+				<div class="msvcalc-brand-preview__row">
+					<span class="msvcalc-brand-preview__link">2.40 m³</span>
+					<span class="msvcalc-brand-preview__button"><?php esc_html_e( 'Get my free quote', 'boxmetric-moving-storage-volume-calculator' ); ?></span>
+				</div>
+			</div>
+			<?php
+		};
+		?>
+		<div class="msvcalc-brand-preview" data-msvcalc-preview style="<?php echo esc_attr( MSVCalc_Colors::css_vars() ); ?>">
+			<?php
+			$pane( 'msvcalc-brand-preview--light', __( 'Light', 'boxmetric-moving-storage-volume-calculator' ) );
+			$pane( 'msvcalc-brand-preview--dark', __( 'Dark', 'boxmetric-moving-storage-volume-calculator' ) );
+			?>
+			<div class="msvcalc-brand-preview__panel">
+				<span><?php esc_html_e( 'Total volume', 'boxmetric-moving-storage-volume-calculator' ); ?></span>
+				<strong>2.6 <small>m³</small></strong>
+				<span class="msvcalc-brand-preview__bar"><i></i></span>
+			</div>
+		</div>
+		<ul class="msvcalc-brand-preview__notes" data-msvcalc-notes<?php echo $notes ? '' : ' hidden'; ?>>
+			<?php foreach ( $notes as $note ) : ?>
+				<li><?php echo esc_html( $note ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+		<p class="description"><?php esc_html_e( 'Updates as you pick colours. We adjust text shades automatically so everything stays easy to read. Save to apply.', 'boxmetric-moving-storage-volume-calculator' ); ?></p>
+		<?php
 	}
 
 	/**
@@ -448,6 +605,10 @@ final class MSVCalc_Admin {
 		$key   = (string) $args['key'];
 		$field = (array) $args['field'];
 		$type  = (string) $field[2];
+		if ( 'preview' === $type ) {
+			self::render_preview();
+			return;
+		}
 		$value = MSVCalc_Settings::get( $key );
 		$name  = MSVCalc_Settings::OPTION . '[' . $key . ']';
 		$id    = 'msvcalc-field-' . $key;
@@ -512,11 +673,28 @@ final class MSVCalc_Admin {
 
 			case 'color':
 				printf(
-					'<input type="text" class="msvcalc-color" id="%1$s" name="%2$s" value="%3$s" data-default-color="%4$s">',
+					'<input type="text" class="msvcalc-color" id="%1$s" name="%2$s" value="%3$s" data-default-color="%4$s" data-msvcalc-color="%5$s">',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (string) $value ),
-					esc_attr( (string) MSVCalc_Settings::schema()[ $key ]['default'] )
+					esc_attr( (string) MSVCalc_Settings::schema()[ $key ]['default'] ),
+					esc_attr( $key )
+				);
+				self::render_swatches( $key );
+				$help = (string) ( $field[3] ?? '' );
+				break;
+
+			case 'image':
+				$url = MSVCalc_Frontend::logo_url();
+				printf(
+					'<div class="msvcalc-logo-field" data-msvcalc-logo><input type="hidden" id="%1$s" name="%2$s" value="%3$d"><span class="msvcalc-logo-field__preview">%4$s</span><button type="button" class="button" data-msvcalc-logo-pick>%5$s</button> <button type="button" class="button-link msvcalc-logo-field__remove" data-msvcalc-logo-remove %6$s>%7$s</button></div>',
+					esc_attr( $id ),
+					esc_attr( $name ),
+					(int) $value,
+					'' !== $url ? '<img src="' . esc_url( $url ) . '" alt="">' : '',
+					esc_html__( 'Choose logo', 'boxmetric-moving-storage-volume-calculator' ),
+					'' !== $url ? '' : 'hidden',
+					esc_html__( 'Remove', 'boxmetric-moving-storage-volume-calculator' )
 				);
 				$help = (string) ( $field[3] ?? '' );
 				break;

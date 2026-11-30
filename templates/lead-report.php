@@ -18,17 +18,22 @@ $msvcalc_title    = $lead
 	/* translators: %s: lead reference. */
 	? sprintf( __( 'Lead %s', 'boxmetric-moving-storage-volume-calculator' ), MSVCalc_Leads::reference( $lead ) )
 	: __( 'Leads report', 'boxmetric-moving-storage-volume-calculator' );
-$msvcalc_accent   = (string) MSVCalc_Settings::get( 'accent' );
-$msvcalc_accent_2 = (string) MSVCalc_Settings::get( 'accent_2' );
+list( $msvcalc_accent, $msvcalc_accent_2 ) = MSVCalc_Colors::brand();
+$msvcalc_brand                             = MSVCalc_Colors::palette( $msvcalc_accent, $msvcalc_accent_2 );
+$msvcalc_logo                              = MSVCalc_Frontend::logo_url();
 $msvcalc_total_m3 = 0.0;
 foreach ( $ids as $msvcalc_id ) {
 	$msvcalc_total_m3 += (float) ( MSVCalc_Leads::data( $msvcalc_id )['result']['m3'] ?? 0 );
 }
 
-$msvcalc_head = static function ( string $title, string $sub ) use ( $msvcalc_company ): void {
+$msvcalc_head = static function ( string $title, string $sub ) use ( $msvcalc_company, $msvcalc_logo ): void {
 	?>
 	<header class="msvcalc-r-head">
-		<span class="msvcalc-r-mark"><?php MSVCalc_Icons::render( 'cube', 26 ); ?></span>
+		<?php if ( '' !== $msvcalc_logo ) : ?>
+			<span class="msvcalc-r-logo"><img src="<?php echo esc_url( $msvcalc_logo ); ?>" alt="<?php echo esc_attr( $msvcalc_company ); ?>"></span>
+		<?php else : ?>
+			<span class="msvcalc-r-mark"><?php MSVCalc_Icons::render( 'cube', 26 ); ?></span>
+		<?php endif; ?>
 		<div>
 			<p class="msvcalc-r-eyebrow"><?php echo esc_html( $msvcalc_company ); ?></p>
 			<h1><?php echo esc_html( $title ); ?></h1>
@@ -46,7 +51,7 @@ $msvcalc_head = static function ( string $title, string $sub ) use ( $msvcalc_co
 <title><?php echo esc_html( $msvcalc_title . ' | ' . $msvcalc_company ); ?></title>
 <?php wp_print_styles( 'msvcalc-admin' ); ?>
 </head>
-<body class="msvcalc-report" style="--msvcalc-r-a:<?php echo esc_attr( $msvcalc_accent ); ?>;--msvcalc-r-b:<?php echo esc_attr( $msvcalc_accent_2 ); ?>;">
+<body class="msvcalc-report" style="--msvcalc-r-a:<?php echo esc_attr( $msvcalc_accent ); ?>;--msvcalc-r-b:<?php echo esc_attr( $msvcalc_accent_2 ); ?>;--msvcalc-r-on:<?php echo esc_attr( $msvcalc_brand['ink_light'] ); ?>;--msvcalc-r-text:<?php echo esc_attr( $msvcalc_brand['text_light'] ); ?>;">
 <div class="msvcalc-r-toolbar">
 	<span><?php echo esc_html( $msvcalc_title ); ?></span>
 	<button type="button" class="msvcalc-r-print" data-msvcalc-print><?php MSVCalc_Icons::render( 'print', 16 ); ?><?php esc_html_e( 'Save as PDF', 'boxmetric-moving-storage-volume-calculator' ); ?></button>

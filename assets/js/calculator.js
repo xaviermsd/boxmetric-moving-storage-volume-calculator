@@ -793,7 +793,8 @@
 		grad.setAttribute( 'y1', '0' );
 		grad.setAttribute( 'x2', '1' );
 		grad.setAttribute( 'y2', '1' );
-		[ [ '0', 'var(--msvcalc-accent)' ], [ '1', 'var(--msvcalc-accent-2)' ] ].forEach( function ( stop ) {
+		// The ring and vehicle fills sit on the dark summary panel, so use the shades readable there.
+		[ [ '0', 'var(--msvcalc-at-p, var(--msvcalc-accent))' ], [ '1', 'var(--msvcalc-at-p2, var(--msvcalc-accent-2))' ] ].forEach( function ( stop ) {
 			const el = document.createElementNS( ns, 'stop' );
 			el.setAttribute( 'offset', stop[ 0 ] );
 			el.setAttribute( 'style', 'stop-color:' + stop[ 1 ] );
@@ -859,9 +860,16 @@
 				ripple.style.height = size + 'px';
 				ripple.style.left = event.clientX - rect.left - size / 2 + 'px';
 				ripple.style.top = event.clientY - rect.top - size / 2 + 'px';
-				host.appendChild( ripple );
+				// The clip follows the button's own rounded shape, so the ripple
+				// never spills past its corners (Chrome can miss overflow while
+				// the button lifts on hover), and the button's glow is untouched.
+				const clip = h( 'span.msvcalc__ripple-clip', { 'aria-hidden': 'true' } );
+				const radius = window.getComputedStyle( host ).borderRadius || '0px';
+				clip.style.clipPath = 'inset(0 round ' + radius + ')';
+				clip.appendChild( ripple );
+				host.appendChild( clip );
 				window.setTimeout( function () {
-					ripple.remove();
+					clip.remove();
 				}, 650 );
 			} );
 		}
@@ -1930,9 +1938,11 @@
 	};
 
 	Calculator.prototype.applyPreset = function ( preset ) {
-		if ( Object.keys( this.state.qty ).length && ! window.confirm( t.presetConfirm ) ) {
-			return;
-		}
+		const self = this;
+		// No browser confirm box here: page builders, embedded frames and
+		// "block dialogs" all answer it with a silent no, so the click did
+		// nothing. Replace straight away and offer Undo instead.
+		const before = Object.keys( this.state.qty ).length ? Object.assign( {}, this.state.qty ) : null;
 		const qty = {};
 		Object.keys( preset.items ).forEach( function ( id ) {
 			if ( itemsById[ id ] ) {
@@ -1942,8 +1952,17 @@
 		this.state.qty = qty;
 		this.refreshCards();
 		this.update();
-		this.announce( t.presetApplied );
 		this.flash();
+		if ( before ) {
+			this.toast( t.presetReplaced, t.undo, function () {
+				self.state.qty = before;
+				self.refreshCards();
+				self.update();
+				self.announce( t.restored );
+			} );
+		} else {
+			this.announce( t.presetApplied );
+		}
 	};
 
 	Calculator.prototype.reset = function () {
@@ -3185,6 +3204,9 @@
 		const look = window.getComputedStyle( this.root );
 		sheet.style.setProperty( '--msvcalc-print-a', look.getPropertyValue( '--msvcalc-accent' ).trim() || '#0fb5ba' );
 		sheet.style.setProperty( '--msvcalc-print-b', look.getPropertyValue( '--msvcalc-accent-2' ).trim() || '#84cc16' );
+		// Paper is always light, so use the light-mode readable colours.
+		sheet.style.setProperty( '--msvcalc-print-ink', look.getPropertyValue( '--msvcalc-ink-l' ).trim() || '#ffffff' );
+		sheet.style.setProperty( '--msvcalc-print-text', look.getPropertyValue( '--msvcalc-at-l' ).trim() || look.getPropertyValue( '--msvcalc-accent' ).trim() || '#0fb5ba' );
 		const brandName = s.companyName || s.siteName || '';
 		const pageUrl = window.location.href.split( '#' )[ 0 ];
 		let today = '';
@@ -3195,7 +3217,10 @@
 		}
 
 		// Header: mark, business name, title and date.
-		const mark = h( 'span.msvcalc-print__mark', {}, [ icon( 'cube', 26 ) ] );
+		// The company logo when one is set, otherwise our cube mark in the brand colours.
+		const mark = s.logoUrl ?
+			h( 'span.msvcalc-print__logo', {}, [ h( 'img', { src: s.logoUrl, alt: brandName } ) ] ) :
+			h( 'span.msvcalc-print__mark', {}, [ icon( 'cube', 26 ) ] );
 		sheet.appendChild(
 			h( 'header.msvcalc-print__head', {}, [
 				mark,

@@ -34,7 +34,7 @@ final class MSVCalc_Settings {
 	/**
 	 * Field schema: type and default for every setting.
 	 *
-	 * Types: bool, int (with min/max), enum (with choices), text, textarea, email, color, page.
+	 * Types: bool, int (with min/max), enum (with choices), text, textarea, email, color, image, page.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -124,6 +124,21 @@ final class MSVCalc_Settings {
 			'accent_2'            => array(
 				'type'    => 'color',
 				'default' => '#84cc16',
+			),
+			// Off: the main colour is used on its own, with no gradient.
+			'gradient'            => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			// Optional light-mode background; empty keeps white.
+			'background'          => array(
+				'type'    => 'color',
+				'default' => '',
+			),
+			// Company logo (media library image id) for emails, the printout and the PDF report.
+			'logo'                => array(
+				'type'    => 'image',
+				'default' => 0,
 			),
 			'radius'              => array(
 				'type'    => 'int',
@@ -364,6 +379,11 @@ final class MSVCalc_Settings {
 				case 'color':
 					$value          = is_string( $raw ) ? sanitize_hex_color( $raw ) : '';
 					$output[ $key ] = $value ? $value : $field['default'];
+					break;
+
+				case 'image':
+					$image_id       = absint( $raw );
+					$output[ $key ] = ( $image_id && wp_attachment_is_image( $image_id ) ) ? $image_id : 0;
 					break;
 
 				case 'page':

@@ -214,6 +214,24 @@ Under **Settings > Data & privacy > Who can manage leads**, choose **Administrat
 
 ---
 
+## Match your brand
+
+<img src=".wordpress-org/screenshot-8.png" alt="The calculator in two different brand colours, with the Look and feel settings and live preview" width="100%">
+
+Under **BoxMetric > Settings > Look & feel**, set your colours once and they carry through everywhere:
+the calculator, the quote emails, the printout, the PDF report, the Excel export and the loading animation.
+
+- **Main colour**, or one click on **Use my theme's colours** to copy the colours your theme already uses.
+- **Gradient** or **one solid colour**.
+- An optional **background colour** to match your page.
+- An optional **logo** on the quote emails, the printout and the PDF report.
+- **Different colours on one page:** set them in the block's sidebar, or use `accent` and `accent2` in the shortcode.
+
+A **live preview** shows light and dark mode before you save. Text on your colours is adjusted for you,
+so a light yellow gets dark text and a navy gets white text, and a note tells you when we adjusted something.
+
+---
+
 ## Install in a minute
 
 **From WordPress (easiest)**
@@ -257,7 +275,8 @@ Then add the **BoxMetric Volume Calculator** block to a page, or paste the short
 | `theme` | `light`, `dark`, `auto` | `[msvcalc_calculator theme="dark"]` |
 | `quote` | `yes`, `no` | `[msvcalc_calculator quote="no"]` |
 | `intro` | Any text | `[msvcalc_calculator intro="Plan your move in minutes."]` |
-| `accent` | A hex colour | `[msvcalc_calculator accent="#0fb5ba"]` |
+| `accent` | Main colour, as a hex code | `[msvcalc_calculator accent="#0fb5ba"]` |
+| `accent2` | Gradient colour (same as `accent` for one solid colour) | `[msvcalc_calculator accent="#1d2b64" accent2="#3a4f9f"]` |
 
 The block has the same options in its sidebar.
 

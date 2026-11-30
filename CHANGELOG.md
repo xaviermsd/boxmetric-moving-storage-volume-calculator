@@ -4,6 +4,27 @@ All notable changes to BoxMetric are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.6] - 2026-11-30
+
+### Added
+
+- Look & feel: a **Gradient** switch (untick for one solid colour), an optional **Background colour** for light mode, and an optional **Logo** (a media library image) for the quote emails, the printout and the PDF report.
+- "From your theme" swatches read from the theme's colour palette, plus a "Use my theme's colours" button.
+- Per-page gradient colour: the block's Colour panel has a **Gradient colour** picker (attribute `accent2`) and the shortcode takes `accent2`. When set it wins over the site-wide solid colour switch, so the same colour as `accent` gives a solid look on that page. The block's "Accent colour" label is now "Main colour", matching the settings.
+- A live light and dark preview on the settings screen, with notes when a colour is adjusted. It uses `assets/js/colors.js`, the JavaScript twin of the new `MSVCalc_Colors` class; `tests/colors.test.js` checks both give the same answers.
+
+### Changed
+
+- The brand colours now reach the quote emails, the printout, the PDF report, the Excel export (header, lines and tint) and the loader. Before, some of these stayed teal and lime.
+- Text on the brand colour switches between white and dark ink when white would be too faint (worst contrast on both gradient ends under 1.9:1). The brand colour used as text or borders is shaded to reach 3:1 on light cards and 4.5:1 on dark cards and the summary panel. With our default colours, teal text is now a touch deeper (`#0ea3a7`).
+- Quick Starts no longer use `window.confirm()`. A second pick replaces the list at once and shows an Undo toast. The confirm box was answered "no" silently in page builder previews, sandboxed frames and browsers set to block dialogs, so the click did nothing.
+- The press ripple uses the brand colour at a lower strength (white on filled buttons) and sits in a clip that follows the button's own rounded shape. Before, it used the text colour and could spill past the corners in Chrome while the card lifted on hover.
+
+### Fixed
+
+- Themes that add `outline` on `:focus` drew a dark ring around buttons, chips and the "Something not listed?" header after a mouse click. Mouse and touch focus now show no outline; `:focus-visible` keeps our keyboard ring.
+- The selected icon picker group lost its text on hover (the hover rule won over the selected rule).
+
 ## [1.0.5] - 2026-11-30
 
 ### Fixed

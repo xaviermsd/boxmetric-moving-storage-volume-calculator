@@ -4,7 +4,7 @@ Tags: moving calculator, moving company, volume calculator, moving quote, remova
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ https://www.youtube.com/watch?v=NWQb5rNFaXc
 * **Share** the list with a link (it opens on any device and nothing is stored on your server), **print** it, or come back later: the list is remembered in the visitor's browser.
 * **A forgotten-areas check** before the quote reminds visitors of areas they skipped, such as the garage or garden. It follows the service they pick, so an office move gets office areas and storage gets the usual storage extras.
 * **Undo** after clearing the list.
-* Light, dark or automatic theme in your brand colours.
+* Light, dark or automatic theme in **your brand colours**, with your logo on emails, printouts and PDFs.
 * **No credit links.** Nothing on your site, in your emails or on printouts links back to this plugin.
 
 = For your business =
@@ -47,6 +47,7 @@ https://www.youtube.com/watch?v=NWQb5rNFaXc
 * **Email notification** to you, with an optional copy to the customer.
 * **Quote requests are kept in WordPress** under BoxMetric > Leads, with a status, follow-ups and notes for each, and can be exported as a branded Excel file, a plain CSV file for your CRM, or a PDF report.
 * **Edit everything.** Change any room, item, volume or preset, and choose from more than 220 icons sorted into categories. Add your own vans, trucks and storage units. Export and import your item list as JSON.
+* **Your brand everywhere.** Pick your colours once and they carry through the calculator, quote emails, printout, PDF report, Excel export and loading animation. Text stays readable on any colour.
 * **Regional tables** for the UK, Europe, the United States and Australia.
 * **Spam protection** with a hidden field, a security token and a limit on requests per visitor. No captcha and no third-party service.
 
@@ -62,7 +63,8 @@ Change it for one page with these options:
 * `theme`: `light`, `dark` or `auto`
 * `quote`: `yes` or `no`, to show or hide the quote form
 * `title` and `intro`: your own heading and intro text
-* `accent`: a hex colour, for example `[msvcalc_calculator accent="#0fb5ba"]`
+* `accent`: the main colour as a hex code, for example `[msvcalc_calculator accent="#0fb5ba"]`
+* `accent2`: the gradient colour, for example `[msvcalc_calculator accent="#1d2b64" accent2="#3a4f9f"]`. Use the same colour as `accent` for one solid colour.
 
 The block has the same options in its sidebar.
 
@@ -141,7 +143,20 @@ Yes. Edit the sizes or add your own under BoxMetric > Vehicles & storage. Every 
 
 = Can I change the settings for one page only? =
 
-Yes. The shortcode accepts `units` (m3 or ft3), `theme` (light, dark or auto), `quote` (yes or no), `title`, `intro` and `accent` (a hex colour). For example: `[msvcalc_calculator units="ft3" theme="dark" quote="no"]`. The block has the same options in its sidebar.
+Yes. The shortcode accepts `units` (m3 or ft3), `theme` (light, dark or auto), `quote` (yes or no), `title`, `intro`, `accent` (the main colour, as a hex code) and `accent2` (the gradient colour). For example: `[msvcalc_calculator units="ft3" theme="dark" quote="no"]`. The block has the same options in its sidebar.
+
+= Can I use my own brand colours and logo? =
+
+Yes. Open BoxMetric > Settings > Look & feel:
+
+* **Main colour:** your brand colour. Click one of the "From your theme" swatches, or "Use my theme's colours", to copy the colours your theme already uses.
+* **Gradient:** leave it ticked to blend the main colour into a second colour, or untick it for one solid colour.
+* **Background colour:** optional, to match the calculator to your page in light mode. Colours that are too dark to read on are ignored.
+* **Logo:** optional. It appears at the top of the quote emails, the printout and the PDF report.
+
+To use different colours on one page, set them in the block's sidebar under Colour, or add `accent` and `accent2` to the shortcode.
+
+The preview on the same screen shows the result in light and dark mode before you save. Your colours are used in the calculator, the quote emails, the printout, the PDF report, the Excel export and the loading animation. Text on your colours is adjusted for you, so a light yellow gets dark text and a navy gets white text. A note under the preview tells you when we adjusted something.
 
 = Emails are not arriving. What can I do? =
 
@@ -160,8 +175,21 @@ By default your settings, items and quote requests are kept, in case you reinsta
 5. Every request lands in your inbox as a branded email.
 6. Leads: every enquiry in one place, with follow-ups, filters and Excel, CSV or PDF export.
 7. Follow each lead through to a booking with quick contact actions, a status, follow-up reminders and notes.
+8. Your brand colours and logo: pick them once, with a live preview, and they carry through the calculator, emails, printouts and exports.
 
 == Changelog ==
+
+= 1.0.6 =
+* Your brand, everywhere. The colours you pick in Settings > Look & feel now carry through the calculator, the quote emails, the printout, the PDF report, the Excel export and the loading animation.
+* New: one solid colour instead of a gradient, an optional background colour to match your page, and an optional logo on the quote emails, the printout and the PDF report.
+* New: "From your theme" colour swatches and a "Use my theme's colours" button.
+* New: a gradient colour for one page, in the block's sidebar or with `accent2` in the shortcode.
+* New: a live preview of light and dark mode on the settings screen, with a note when we adjust a colour to keep it readable.
+* Text stays readable on any brand colour. Light colours such as yellow get dark text, and dark colours such as navy get white text and lighter shades in dark mode and in the summary panel.
+* Quick Starts work every time. Picking a second one replaces your list straight away, with an Undo button, instead of a browser question that some page builders and browsers blocked.
+* A softer press effect on buttons and cards, in your brand colour, that stays inside the button.
+* No dark outline around buttons after a mouse click or tap. Keyboard users still see a clear focus ring.
+* The selected group in the icon picker stays readable when hovered.
 
 = 1.0.5 =
 * Works cleanly with even more themes. We tested BoxMetric against themes that restyle almost everything on the page, and it now keeps its own look in all of them:
@@ -202,6 +230,9 @@ By default your settings, items and quote requests are kept, in case you reinsta
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Your brand colours and logo across the calculator, emails, printouts and exports, with a live preview. Quick Starts work every time.
 
 = 1.0.5 =
 Theme compatibility: text size, icons, lists, headings, labels and hover colours keep BoxMetric's own look in every theme.

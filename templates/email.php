@@ -5,7 +5,7 @@
  * Built with tables and inline styles so it looks the same in Gmail,
  * Outlook, Apple Mail and on phones.
  *
- * Available: $contact, $result, $audience, $admin_link, $company, $units, $accent, $accent_2, $services.
+ * Available: $contact, $result, $audience, $admin_link, $company, $units, $accent, $accent_2, $logo_url, $services.
  *
  * @package MSVCalc
  */
@@ -21,6 +21,10 @@ $msvcalc_ink         = '#0f1d29';
 $msvcalc_muted       = '#5b6b78';
 $msvcalc_line        = '#e6edf1';
 $msvcalc_soft        = '#f2f7f8';
+// Readable text on and in the brand colours (emails are always light).
+$msvcalc_brand       = MSVCalc_Colors::palette( $accent, $accent_2 );
+$msvcalc_on_brand    = $msvcalc_brand['ink_light'];
+$msvcalc_brand_text  = $msvcalc_brand['text_light'];
 $msvcalc_weight      = 'ft3' === $units
 	/* translators: %s: weight in pounds. */
 	? sprintf( __( '%s lb', 'boxmetric-moving-storage-volume-calculator' ), number_format_i18n( (int) $result['lb'] ) )
@@ -93,9 +97,13 @@ $msvcalc_cell     = 'border-bottom:1px solid #f0f4f6;padding:6px 0;';
 		<td style="padding:28px 32px 8px;">
 			<table role="presentation" cellpadding="0" cellspacing="0">
 				<tr>
-					<td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;border-radius:12px;color:#ffffff;font-size:15px;font-weight:700;<?php echo esc_attr( $msvcalc_gradient ); ?>"><?php echo esc_html( 'ft3' === $units ? 'ft³' : 'm³' ); ?></td>
+					<?php if ( '' !== $logo_url ) : ?>
+					<td valign="middle" style="padding-right:2px;"><img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $company ); ?>" style="display:block;max-height:44px;max-width:160px;width:auto;height:auto;border:0;"></td>
+					<?php else : ?>
+					<td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;border-radius:12px;color:<?php echo esc_attr( $msvcalc_on_brand ); ?>;font-size:15px;font-weight:700;<?php echo esc_attr( $msvcalc_gradient ); ?>"><?php echo esc_html( 'ft3' === $units ? 'ft³' : 'm³' ); ?></td>
+					<?php endif; ?>
 					<td style="padding-left:14px;">
-						<p style="margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:<?php echo esc_attr( $accent ); ?>;font-weight:700;">
+						<p style="margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:<?php echo esc_attr( $msvcalc_brand_text ); ?>;font-weight:700;">
 							<?php echo esc_html( $msvcalc_is_business ? __( 'New quote request', 'boxmetric-moving-storage-volume-calculator' ) : __( 'Your moving inventory', 'boxmetric-moving-storage-volume-calculator' ) ); ?>
 						</p>
 						<p style="margin:2px 0 0;font-size:15px;font-weight:600;color:<?php echo esc_attr( $msvcalc_ink ); ?>;"><?php echo esc_html( $company ); ?></p>
@@ -191,7 +199,7 @@ $msvcalc_cell     = 'border-bottom:1px solid #f0f4f6;padding:6px 0;';
 				<?php endforeach; ?>
 			</table>
 			<?php if ( ! empty( $contact['notes'] ) ) : ?>
-				<p style="margin:14px 0 0;padding:12px 14px;background:<?php echo esc_attr( $msvcalc_soft ); ?>;border-left:3px solid <?php echo esc_attr( $accent ); ?>;border-radius:8px;font-size:14px;line-height:1.5;white-space:pre-line;"><?php echo esc_html( (string) $contact['notes'] ); ?></p>
+				<p style="margin:14px 0 0;padding:12px 14px;background:<?php echo esc_attr( $msvcalc_soft ); ?>;border-left:3px solid <?php echo esc_attr( $msvcalc_brand_text ); ?>;border-radius:8px;font-size:14px;line-height:1.5;white-space:pre-line;"><?php echo esc_html( (string) $contact['notes'] ); ?></p>
 			<?php endif; ?>
 		</td>
 	</tr>
@@ -200,10 +208,10 @@ $msvcalc_cell     = 'border-bottom:1px solid #f0f4f6;padding:6px 0;';
 	<tr>
 		<td style="padding:22px 32px 0;">
 			<?php if ( $admin_link ) : ?>
-				<a href="<?php echo esc_url( $admin_link ); ?>" style="display:inline-block;margin:0 8px 8px 0;padding:12px 22px;border-radius:999px;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;<?php echo esc_attr( $msvcalc_gradient ); ?>"><?php esc_html_e( 'Open in WordPress', 'boxmetric-moving-storage-volume-calculator' ); ?></a>
+				<a href="<?php echo esc_url( $admin_link ); ?>" style="display:inline-block;margin:0 8px 8px 0;padding:12px 22px;border-radius:999px;color:<?php echo esc_attr( $msvcalc_on_brand ); ?>;text-decoration:none;font-weight:700;font-size:14px;<?php echo esc_attr( $msvcalc_gradient ); ?>"><?php esc_html_e( 'Open in WordPress', 'boxmetric-moving-storage-volume-calculator' ); ?></a>
 			<?php endif; ?>
 			<?php if ( is_email( (string) ( $contact['email'] ?? '' ) ) ) : ?>
-				<a href="<?php echo esc_url( 'mailto:' . sanitize_email( (string) $contact['email'] ) ); ?>" style="display:inline-block;margin:0 0 8px;padding:11px 20px;border-radius:999px;border:1px solid <?php echo esc_attr( $accent ); ?>;color:<?php echo esc_attr( $msvcalc_ink ); ?>;text-decoration:none;font-weight:600;font-size:14px;">
+				<a href="<?php echo esc_url( 'mailto:' . sanitize_email( (string) $contact['email'] ) ); ?>" style="display:inline-block;margin:0 0 8px;padding:11px 20px;border-radius:999px;border:1px solid <?php echo esc_attr( $msvcalc_brand_text ); ?>;color:<?php echo esc_attr( $msvcalc_ink ); ?>;text-decoration:none;font-weight:600;font-size:14px;">
 					<?php
 					/* translators: %s: customer first name. */
 					echo esc_html( sprintf( __( 'Reply to %s', 'boxmetric-moving-storage-volume-calculator' ), $msvcalc_first_name ) );
@@ -226,7 +234,7 @@ $msvcalc_cell     = 'border-bottom:1px solid #f0f4f6;padding:6px 0;';
 					);
 					foreach ( $msvcalc_steps as $msvcalc_i => $msvcalc_step ) :
 						?>
-						<p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:<?php echo esc_attr( $msvcalc_ink ); ?>;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;color:#ffffff;font-size:11px;font-weight:700;margin-right:8px;<?php echo esc_attr( $msvcalc_gradient ); ?>"><?php echo esc_html( number_format_i18n( $msvcalc_i + 1 ) ); ?></span><?php echo esc_html( $msvcalc_step ); ?></p>
+						<p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:<?php echo esc_attr( $msvcalc_ink ); ?>;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;color:<?php echo esc_attr( $msvcalc_on_brand ); ?>;font-size:11px;font-weight:700;margin-right:8px;<?php echo esc_attr( $msvcalc_gradient ); ?>"><?php echo esc_html( number_format_i18n( $msvcalc_i + 1 ) ); ?></span><?php echo esc_html( $msvcalc_step ); ?></p>
 					<?php endforeach; ?>
 				</td></tr>
 			</table>
@@ -240,7 +248,7 @@ $msvcalc_cell     = 'border-bottom:1px solid #f0f4f6;padding:6px 0;';
 			<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;">
 				<?php foreach ( $msvcalc_rooms as $msvcalc_room => $msvcalc_group ) : ?>
 					<tr>
-						<td colspan="2" style="padding:16px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:<?php echo esc_attr( $accent ); ?>;font-weight:700;border-bottom:2px solid <?php echo esc_attr( $msvcalc_soft ); ?>;"><?php echo esc_html( (string) $msvcalc_room ); ?></td>
+						<td colspan="2" style="padding:16px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:<?php echo esc_attr( $msvcalc_brand_text ); ?>;font-weight:700;border-bottom:2px solid <?php echo esc_attr( $msvcalc_soft ); ?>;"><?php echo esc_html( (string) $msvcalc_room ); ?></td>
 						<td style="padding:16px 0 6px;font-size:12px;text-align:right;color:<?php echo esc_attr( $msvcalc_muted ); ?>;font-weight:700;border-bottom:2px solid <?php echo esc_attr( $msvcalc_soft ); ?>;white-space:nowrap;"><?php echo esc_html( MSVCalc_Calculator::format_volume( (float) $msvcalc_group['m3'], $units ) ); ?></td>
 					</tr>
 					<?php foreach ( $msvcalc_group['lines'] as $msvcalc_row ) : ?>

@@ -150,9 +150,165 @@
 			show( window.location.hash.slice( 1 ).replace( 'msvcalc-tab-', '' ), false );
 		}
 
-		if ( window.jQuery && window.jQuery.fn.wpColorPicker ) {
-			window.jQuery( '.msvcalc-color' ).wpColorPicker();
+		initLook();
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Look & feel: colour pickers, live preview, theme colours, logo       */
+	/* ------------------------------------------------------------------ */
+
+	function initLook() {
+		const $ = window.jQuery;
+		const colors = window.msvcalcColors;
+		const preview = document.querySelector( '[data-msvcalc-preview]' );
+		const notesList = document.querySelector( '[data-msvcalc-notes]' );
+		const field = function ( key ) {
+			return document.querySelector( '[data-msvcalc-color="' + key + '"]' );
+		};
+		const gradient = document.getElementById( 'msvcalc-field-gradient' );
+
+		// Reads the form and repaints the preview with the same maths as the live calculator.
+		const paint = function () {
+			if ( ! preview || ! colors ) {
+				return;
+			}
+			const a = colors.hex( field( 'accent' ) && field( 'accent' ).value ) || '#0fb5ba';
+			const solid = gradient && ! gradient.checked;
+			const b = solid ? a : colors.hex( field( 'accent_2' ) && field( 'accent_2' ).value ) || a;
+			const bgRaw = field( 'background' ) ? field( 'background' ).value : '';
+			const p = colors.palette( a, b, bgRaw );
+			const vars = {
+				'--msvcalc-accent': a,
+				'--msvcalc-accent-2': b,
+				'--msvcalc-ink-l': p.inkLight,
+				'--msvcalc-ink-d': p.inkDark,
+				'--msvcalc-at-l': p.textLight,
+				'--msvcalc-at-d': p.textDark,
+				'--msvcalc-at-p': p.textPanel,
+				'--msvcalc-at-p2': p.textPanel2,
+				'--msvcalc-bg-l': p.bg || '#ffffff',
+			};
+			Object.keys( vars ).forEach( function ( key ) {
+				preview.style.setProperty( key, vars[ key ] );
+			} );
+			const row = field( 'accent_2' ) && field( 'accent_2' ).closest( 'tr' );
+			if ( row ) {
+				row.classList.toggle( 'msvcalc-row-off', !! solid );
+			}
+			if ( notesList ) {
+				const text = data.colorNotes || {};
+				const keys = [];
+				if ( colors.INK === p.inkLight ) {
+					keys.push( 'inkLight' );
+				}
+				if ( colors.WHITE === p.inkDark ) {
+					keys.push( 'inkDark' );
+				}
+				if ( colors.contrast( a, '#ffffff' ) < 2.4 ) {
+					keys.push( 'textLight' );
+				}
+				if ( p.textDark !== a ) {
+					keys.push( 'textDark' );
+				}
+				if ( colors.hex( bgRaw ) && ! p.bg ) {
+					keys.push( 'bg' );
+				}
+				notesList.textContent = '';
+				keys.forEach( function ( key ) {
+					if ( text[ key ] ) {
+						notesList.appendChild( h( 'li', { text: text[ key ] } ) );
+					}
+				} );
+				notesList.hidden = ! notesList.children.length;
+			}
+		};
+
+		const setColor = function ( key, value ) {
+			const input = field( key );
+			if ( ! input ) {
+				return;
+			}
+			if ( $ && $.fn.wpColorPicker && $( input ).data( 'wpWpColorPicker' ) ) {
+				$( input ).wpColorPicker( 'color', value );
+			} else {
+				input.value = value;
+			}
+			input.dispatchEvent( new window.Event( 'change', { bubbles: true } ) );
+			paint();
+		};
+
+		if ( $ && $.fn.wpColorPicker ) {
+			$( '.msvcalc-color' ).wpColorPicker( {
+				change: function ( event, ui ) {
+					// The picker fires before the input holds the new value.
+					event.target.value = ui.color.toString();
+					paint();
+				},
+				clear: function () {
+					window.setTimeout( paint, 0 );
+				},
+			} );
 		}
+		if ( gradient ) {
+			gradient.addEventListener( 'change', paint );
+		}
+
+		document.querySelectorAll( '[data-msvcalc-swatch]' ).forEach( function ( swatch ) {
+			swatch.addEventListener( 'click', function () {
+				setColor( swatch.getAttribute( 'data-msvcalc-for' ), swatch.getAttribute( 'data-msvcalc-swatch' ) );
+			} );
+		} );
+		document.querySelectorAll( '[data-msvcalc-theme-pair]' ).forEach( function ( button ) {
+			button.addEventListener( 'click', function () {
+				const pair = button.getAttribute( 'data-msvcalc-theme-pair' ).split( ',' );
+				setColor( 'accent', pair[ 0 ] );
+				setColor( 'accent_2', pair[ 1 ] || pair[ 0 ] );
+				if ( gradient && pair[ 1 ] && pair[ 1 ] !== pair[ 0 ] && ! gradient.checked ) {
+					gradient.checked = true;
+					gradient.dispatchEvent( new window.Event( 'change', { bubbles: true } ) );
+				}
+			} );
+		} );
+
+		document.querySelectorAll( '[data-msvcalc-logo]' ).forEach( function ( box ) {
+			const input = box.querySelector( 'input' );
+			const shown = box.querySelector( '.msvcalc-logo-field__preview' );
+			const remove = box.querySelector( '[data-msvcalc-logo-remove]' );
+			const set = function ( id, url ) {
+				input.value = id ? String( id ) : '0';
+				shown.textContent = '';
+				if ( url ) {
+					shown.appendChild( h( 'img', { src: url, alt: '' } ) );
+				}
+				remove.hidden = ! id;
+				input.dispatchEvent( new window.Event( 'change', { bubbles: true } ) );
+			};
+			let frame = null;
+			box.querySelector( '[data-msvcalc-logo-pick]' ).addEventListener( 'click', function () {
+				if ( ! window.wp || ! window.wp.media ) {
+					return;
+				}
+				if ( ! frame ) {
+					frame = window.wp.media( {
+						title: data.logoTitle || '',
+						button: { text: data.logoButton || '' },
+						library: { type: 'image' },
+						multiple: false,
+					} );
+					frame.on( 'select', function () {
+						const file = frame.state().get( 'selection' ).first().toJSON();
+						const sizes = file.sizes || {};
+						set( file.id, ( sizes.medium || sizes.full || file ).url );
+					} );
+				}
+				frame.open();
+			} );
+			remove.addEventListener( 'click', function () {
+				set( 0, '' );
+			} );
+		} );
+
+		paint();
 	}
 
 	/* ------------------------------------------------------------------ */

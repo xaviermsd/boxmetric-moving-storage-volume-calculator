@@ -109,8 +109,8 @@ final class MSVCalc_Mailer {
 	public static function body( array $contact, array $result, string $audience, string $admin_link ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Used by the included template.
 		$company  = MSVCalc_Settings::text( 'company_name' );
 		$units    = (string) MSVCalc_Settings::get( 'units' );
-		$accent   = (string) MSVCalc_Settings::get( 'accent' );
-		$accent_2 = (string) MSVCalc_Settings::get( 'accent_2' );
+		list( $accent, $accent_2 ) = MSVCalc_Colors::brand();
+		$logo_url                  = MSVCalc_Frontend::logo_url();
 		$services = MSVCalc_Leads::services();
 
 		ob_start();

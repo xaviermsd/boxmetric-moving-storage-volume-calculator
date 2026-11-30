@@ -17,16 +17,23 @@
 	--msvcalc-accent-2: #84cc16;
 	--msvcalc-radius: 16px;
 	--msvcalc-gradient: linear-gradient(135deg, var(--msvcalc-accent) 0%, var(--msvcalc-accent-2) 100%);
-	--msvcalc-bg: #ffffff;
-	--msvcalc-surface: #f5f8fa;
-	--msvcalc-surface-2: #eef3f6;
+	/* --msvcalc-bg-l and friends come from the "Background colour" setting (light mode only). */
+	--msvcalc-bg: var(--msvcalc-bg-l, #ffffff);
+	--msvcalc-surface: var(--msvcalc-surface-l, #f5f8fa);
+	--msvcalc-surface-2: var(--msvcalc-surface2-l, #eef3f6);
 	--msvcalc-card: #ffffff;
 	--msvcalc-line: #e1e8ed;
 	--msvcalc-text: #0f1d29;
 	--msvcalc-muted: #5b6b78;
 	--msvcalc-soft: color-mix(in srgb, var(--msvcalc-accent) 12%, transparent);
 	--msvcalc-soft-2: color-mix(in srgb, var(--msvcalc-accent) 22%, transparent);
-	--msvcalc-ink-on-accent: #ffffff;
+	/*
+	 * Readable colours worked out from the brand colours (MSVCalc_Colors, printed inline):
+	 * --msvcalc-ink-l / -d: text on the brand colour in light / dark mode.
+	 * --msvcalc-at-l / -d / -p: the brand colour used as text on a light card, a dark card, the dark summary panel.
+	 */
+	--msvcalc-ink-on-accent: var(--msvcalc-ink-l, #ffffff);
+	--msvcalc-accent-text: var(--msvcalc-at-l, var(--msvcalc-accent));
 	--msvcalc-danger: #d63638;
 	--msvcalc-shadow: 0 1px 2px rgba(15, 29, 41, 0.06), 0 8px 24px -12px rgba(15, 29, 41, 0.18);
 	--msvcalc-shadow-lg: 0 24px 60px -24px rgba(6, 16, 25, 0.35);
@@ -67,7 +74,8 @@
 	--msvcalc-line: rgba(45, 226, 230, 0.16);
 	--msvcalc-text: #f2fbff;
 	--msvcalc-muted: #a9bdcc;
-	--msvcalc-ink-on-accent: #061019;
+	--msvcalc-ink-on-accent: var(--msvcalc-ink-d, #061019);
+	--msvcalc-accent-text: var(--msvcalc-at-d, var(--msvcalc-accent));
 	--msvcalc-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -14px rgba(0, 0, 0, 0.6);
 	--msvcalc-shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
 	--msvcalc-danger: #ff8a8a;
@@ -84,7 +92,8 @@
 		--msvcalc-line: rgba(45, 226, 230, 0.16);
 		--msvcalc-text: #f2fbff;
 		--msvcalc-muted: #a9bdcc;
-		--msvcalc-ink-on-accent: #061019;
+		--msvcalc-ink-on-accent: var(--msvcalc-ink-d, #061019);
+		--msvcalc-accent-text: var(--msvcalc-at-d, var(--msvcalc-accent));
 		--msvcalc-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -14px rgba(0, 0, 0, 0.6);
 		--msvcalc-shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
 		--msvcalc-danger: #ff8a8a;
@@ -288,7 +297,7 @@
 }
 
 .msvcalc :focus-visible {
-	outline: 2px solid var(--msvcalc-accent);
+	outline: 2px solid var(--msvcalc-accent-text);
 	outline-offset: 2px;
 }
 
@@ -409,7 +418,7 @@
 	display: none;
 	border-style: dashed !important;
 	/* Slightly deeper than the accent so the small label stays easy to read on white. */
-	color: color-mix(in srgb, var(--msvcalc-accent) 60%, var(--msvcalc-text)) !important;
+	color: color-mix(in srgb, var(--msvcalc-accent-text) 75%, var(--msvcalc-text)) !important;
 }
 
 .msvcalc__label {
@@ -437,12 +446,12 @@
 }
 
 .msvcalc__chip .msvcalc-icon {
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 }
 
 .msvcalc__chip:hover {
 	transform: translateY(-1px);
-	border-color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
 	box-shadow: 0 6px 16px -10px var(--msvcalc-accent);
 }
 
@@ -545,8 +554,8 @@
 }
 
 .msvcalc .msvcalc__scroll-btn:hover {
-	border-color: var(--msvcalc-accent) !important;
-	color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
+	color: var(--msvcalc-accent-text) !important;
 }
 
 .msvcalc__scroll-btn--prev {
@@ -717,7 +726,7 @@
 
 .msvcalc .msvcalc__search-input:focus {
 	outline: none;
-	border-color: var(--msvcalc-accent);
+	border-color: var(--msvcalc-accent-text);
 	box-shadow: 0 0 0 4px var(--msvcalc-soft);
 }
 
@@ -809,7 +818,7 @@
 	height: 40px;
 	border-radius: 12px;
 	background: var(--msvcalc-soft);
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 	transition: background var(--msvcalc-med), color var(--msvcalc-med), transform var(--msvcalc-med) var(--msvcalc-spring);
 }
 
@@ -973,7 +982,7 @@
 	height: 32px;
 	border-radius: 50%;
 	background: var(--msvcalc-soft);
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 	transition: background var(--msvcalc-med), color var(--msvcalc-med), transform var(--msvcalc-med) var(--msvcalc-spring);
 }
 
@@ -1011,7 +1020,7 @@
 
 .msvcalc__tab[aria-selected="true"] .msvcalc__badge {
 	background: var(--msvcalc-ink-on-accent);
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 }
 
 /* Touch-size columns (phones and tablets): room tabs wrap as chips so
@@ -1111,7 +1120,7 @@
 .msvcalc__room-total {
 	font-size: calc(0.875 * var(--msvcalc-rem, 1rem));
 	font-weight: 700;
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 	font-variant-numeric: tabular-nums;
 }
 
@@ -1209,7 +1218,7 @@
 }
 
 .msvcalc__card-room {
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 	font-weight: 600;
 }
 
@@ -1348,7 +1357,7 @@
 	border-radius: 999px !important;
 	font-weight: 700;
 	font-size: calc(0.9 * var(--msvcalc-rem, 1rem));
-	color: var(--msvcalc-accent) !important;
+	color: var(--msvcalc-accent-text) !important;
 	background: var(--msvcalc-soft) !important;
 	transition: background var(--msvcalc-fast);
 }
@@ -1428,7 +1437,7 @@
 	width: 40px;
 	height: 40px;
 	border-radius: var(--msvcalc-r-sm);
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 	background: var(--msvcalc-soft);
 }
 
@@ -1549,7 +1558,7 @@
 	height: 30px;
 	border-radius: 8px;
 	background: var(--msvcalc-soft);
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 }
 
 /* Forgotten areas */
@@ -1570,7 +1579,7 @@
 
 .msvcalc__forgot-icon {
 	flex: none;
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 }
 
 .msvcalc__forgot-title {
@@ -1790,7 +1799,7 @@
 	flex: none;
 	border-radius: 9px;
 	background: var(--msvcalc-soft);
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 }
 
 /* Icon picker */
@@ -1840,7 +1849,7 @@
 .msvcalc__icon-pick:hover,
 .msvcalc__icon-pick:focus-visible,
 .msvcalc__icon-pick[aria-expanded="true"] {
-	border-color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--msvcalc-accent) 18%, transparent);
 }
 
@@ -1912,11 +1921,12 @@
 }
 
 .msvcalc .msvcalc__picker-chips .msvcalc__chip:hover {
-	border-color: var(--msvcalc-accent) !important;
-	color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
+	color: var(--msvcalc-accent-text) !important;
 }
 
-.msvcalc__picker-chips .msvcalc__chip[aria-pressed="true"] {
+.msvcalc .msvcalc__picker-chips .msvcalc__chip[aria-pressed="true"],
+.msvcalc .msvcalc__picker-chips .msvcalc__chip[aria-pressed="true"]:hover {
 	background: var(--msvcalc-gradient) !important;
 	border-color: transparent !important;
 	color: var(--msvcalc-ink-on-accent) !important;
@@ -1962,7 +1972,7 @@
 }
 
 .msvcalc__picker .msvcalc__input:focus {
-	border-color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
 }
 
 .msvcalc .msvcalc__picker-icon {
@@ -1994,9 +2004,9 @@
 
 .msvcalc__picker-icon:hover,
 .msvcalc__picker-icon:focus-visible {
-	border-color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
 	background: var(--msvcalc-soft) !important;
-	color: var(--msvcalc-accent) !important;
+	color: var(--msvcalc-accent-text) !important;
 	outline: none;
 }
 
@@ -2077,7 +2087,7 @@
 	right: 14px;
 	margin: 0;
 	transform: translateY(-50%);
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 	pointer-events: none;
 	transition: transform var(--msvcalc-fast);
 }
@@ -2093,7 +2103,7 @@
 
 .msvcalc .msvcalc__input:focus {
 	outline: none;
-	border-color: var(--msvcalc-accent);
+	border-color: var(--msvcalc-accent-text);
 	box-shadow: 0 0 0 4px var(--msvcalc-soft);
 }
 
@@ -2170,12 +2180,12 @@
 }
 
 .msvcalc .msvcalc__quote-form .msvcalc__input:focus {
-	border-color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
 	box-shadow: 0 0 0 4px var(--msvcalc-soft) !important;
 }
 
 .msvcalc .msvcalc__quote-form .msvcalc__input:focus-visible {
-	outline: 2px solid var(--msvcalc-accent);
+	outline: 2px solid var(--msvcalc-accent-text);
 	outline-offset: 2px;
 }
 
@@ -2214,12 +2224,12 @@
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 }
 
 .msvcalc .msvcalc__journey-step--dark {
 	margin: 4px 0 0;
-	color: #7fe7d9;
+	color: color-mix(in srgb, var(--msvcalc-accent-text) 55%, #ffffff);
 }
 
 /* Under the summary button: what happens next, or what is missing. */
@@ -2324,7 +2334,7 @@
 }
 
 .msvcalc__button--soft:hover {
-	border-color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
 }
 
 .msvcalc__button--wide {
@@ -2378,6 +2388,8 @@
 	--msvcalc-line: rgba(255, 255, 255, 0.1);
 	--msvcalc-muted: #a9bdcc;
 	--msvcalc-text: #f2fbff;
+	--msvcalc-accent-text: var(--msvcalc-at-p, var(--msvcalc-accent));
+	--msvcalc-panel-gradient: linear-gradient(135deg, var(--msvcalc-at-p, var(--msvcalc-accent)) 0%, var(--msvcalc-at-p2, var(--msvcalc-accent-2)) 100%);
 	--msvcalc-surface-2: rgba(255, 255, 255, 0.07);
 	--msvcalc-card: rgba(255, 255, 255, 0.05);
 }
@@ -2402,7 +2414,7 @@
 
 .msvcalc--dark .msvcalc__summary-head h3,
 .msvcalc__summary-head h3 {
-	color: color-mix(in srgb, var(--msvcalc-accent) 60%, #ffffff);
+	color: color-mix(in srgb, var(--msvcalc-accent-text) 60%, #ffffff);
 }
 
 .msvcalc__sheet-close {
@@ -2449,7 +2461,7 @@
 	stroke-width: 9;
 	stroke-linecap: round;
 	transition: stroke-dasharray var(--msvcalc-slow) var(--msvcalc-ease);
-	filter: drop-shadow(0 0 6px color-mix(in srgb, var(--msvcalc-accent) 60%, transparent));
+	filter: drop-shadow(0 0 6px color-mix(in srgb, var(--msvcalc-at-p, var(--msvcalc-accent)) 60%, transparent));
 }
 
 .msvcalc__hero-text {
@@ -2477,7 +2489,7 @@
 	font-weight: 800;
 	letter-spacing: -0.03em;
 	font-variant-numeric: tabular-nums;
-	background: linear-gradient(120deg, #ffffff 10%, color-mix(in srgb, var(--msvcalc-accent) 70%, #ffffff) 55%, color-mix(in srgb, var(--msvcalc-accent-2) 70%, #ffffff) 100%);
+	background: linear-gradient(120deg, #ffffff 10%, color-mix(in srgb, var(--msvcalc-at-p, var(--msvcalc-accent)) 70%, #ffffff) 55%, color-mix(in srgb, var(--msvcalc-at-p2, var(--msvcalc-accent-2)) 70%, #ffffff) 100%);
 	-webkit-background-clip: text;
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
@@ -2512,7 +2524,7 @@
 }
 
 .msvcalc__stat .msvcalc-icon {
-	color: color-mix(in srgb, var(--msvcalc-accent) 70%, #ffffff);
+	color: color-mix(in srgb, var(--msvcalc-accent-text) 70%, #ffffff);
 	margin-bottom: 4px;
 }
 
@@ -2648,7 +2660,7 @@
 	inset: 0 auto 0 0;
 	width: 0;
 	border-radius: inherit;
-	background: var(--msvcalc-gradient);
+	background: var(--msvcalc-panel-gradient, var(--msvcalc-gradient));
 	transition: width var(--msvcalc-slow) var(--msvcalc-ease);
 }
 
@@ -2722,7 +2734,7 @@
 	border-radius: 999px;
 	font-size: calc(0.75 * var(--msvcalc-rem, 1rem));
 	text-align: center;
-	background: var(--msvcalc-gradient);
+	background: var(--msvcalc-panel-gradient, var(--msvcalc-gradient));
 	color: var(--msvcalc-ink-on-accent);
 }
 
@@ -2740,7 +2752,7 @@
 	font-weight: 700;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	color: color-mix(in srgb, var(--msvcalc-accent) 70%, #ffffff);
+	color: color-mix(in srgb, var(--msvcalc-accent-text) 70%, #ffffff);
 }
 
 .msvcalc__list-row {
@@ -3106,18 +3118,18 @@
 
 .msvcalc .msvcalc__quote-form .msvcalc__extra:not(:has(input:checked)):hover,
 .msvcalc .msvcalc__quote-form .msvcalc__toggle-check:hover input:not(:checked) + .msvcalc__check {
-	border-color: var(--msvcalc-accent);
+	border-color: var(--msvcalc-accent-text);
 }
 
 .msvcalc__toggle-check input:focus-visible + .msvcalc__check,
 .msvcalc__extra input:focus-visible + .msvcalc__check,
 .msvcalc__consent input:focus-visible + .msvcalc__check {
-	outline: 2px solid var(--msvcalc-accent);
+	outline: 2px solid var(--msvcalc-accent-text);
 	outline-offset: 2px;
 }
 
 .msvcalc__consent a {
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 	font-weight: 600;
 	text-decoration: underline;
 	text-underline-offset: 2px;
@@ -3601,7 +3613,7 @@ html.msvcalc-lock body {
 }
 
 .msvcalc__art-drop {
-	fill: var(--msvcalc-accent-2);
+	fill: var(--msvcalc-at-p2, var(--msvcalc-accent-2));
 	stroke: rgba(6, 16, 25, 0.4);
 	stroke-width: 1;
 	opacity: 0;
@@ -3702,11 +3714,26 @@ html.msvcalc-lock body {
 	overflow: hidden;
 }
 
+/* Holds the ripple inside the rounded corners, even while the button moves. */
+.msvcalc__ripple-clip {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+/* A mouse or touch press shows no outline; the keyboard ring stays. */
+.msvcalc :is(button, summary, a, label, [role="button"], [tabindex]):focus:not(:focus-visible) {
+	outline: none !important;
+}
+
 .msvcalc__ripple {
 	position: absolute;
 	z-index: 0;
 	border-radius: 50%;
-	background: currentColor;
+	background: var(--msvcalc-accent);
 	opacity: 0;
 	pointer-events: none;
 	transform: scale(0);
@@ -3714,7 +3741,9 @@ html.msvcalc-lock body {
 }
 
 .msvcalc__button--primary .msvcalc__ripple,
-.msvcalc__step--add .msvcalc__ripple {
+.msvcalc__step--add .msvcalc__ripple,
+.msvcalc [aria-pressed="true"] .msvcalc__ripple,
+.msvcalc [aria-selected="true"] .msvcalc__ripple {
 	background: #ffffff;
 }
 
@@ -3761,7 +3790,7 @@ html.msvcalc-lock body {
 .msvcalc__button:focus-visible,
 .msvcalc__segment:focus-visible,
 .msvcalc .msvcalc__step:focus-visible {
-	outline: 2px solid var(--msvcalc-accent) !important;
+	outline: 2px solid var(--msvcalc-accent-text) !important;
 	outline-offset: 2px;
 }
 
@@ -3848,7 +3877,7 @@ html.msvcalc-lock body {
 @keyframes msvcalc-ripple {
 
 	0% {
-		opacity: 0.28;
+		opacity: 0.18;
 		transform: scale(0);
 	}
 
@@ -3967,7 +3996,7 @@ html.msvcalc-lock body {
 	flex: none;
 	border-radius: 12px;
 	background: var(--msvcalc-gradient);
-	color: #ffffff;
+	color: var(--msvcalc-ink-on-accent);
 }
 
 .msvcalc .msvcalc__share-title {
@@ -4016,7 +4045,7 @@ html.msvcalc-lock body {
 }
 
 .msvcalc .msvcalc__share-url:focus {
-	outline: 2px solid var(--msvcalc-accent);
+	outline: 2px solid var(--msvcalc-accent-text);
 	outline-offset: 1px;
 }
 
@@ -4059,7 +4088,7 @@ html.msvcalc-lock body {
 
 .msvcalc .msvcalc__share-option:hover,
 .msvcalc .msvcalc__share-option:focus-visible {
-	border-color: var(--msvcalc-accent) !important;
+	border-color: var(--msvcalc-accent-text) !important;
 	transform: translateY(-2px);
 	box-shadow: 0 10px 22px -16px var(--msvcalc-accent);
 }
@@ -4071,7 +4100,7 @@ html.msvcalc-lock body {
 	height: 38px;
 	border-radius: 50%;
 	background: var(--msvcalc-soft);
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 }
 
 .msvcalc__share-help {
@@ -4252,8 +4281,25 @@ html.msvcalc-lock body {
 		height: 38pt;
 		flex: none;
 		border-radius: 10pt;
-		color: #ffffff;
+		color: var(--msvcalc-print-ink, #ffffff);
 		background: linear-gradient(135deg, var(--msvcalc-print-a, #0fb5ba), var(--msvcalc-print-b, #84cc16));
+	}
+
+	/* The company logo from the settings, in place of the mark. */
+	.msvcalc-print__logo {
+		display: flex;
+		align-items: center;
+		flex: none;
+		max-width: 150pt;
+		height: 40pt;
+	}
+
+	.msvcalc-print__logo img {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: 40pt;
 	}
 
 	.msvcalc-print__brand {
@@ -4267,7 +4313,7 @@ html.msvcalc-lock body {
 		font-weight: 700;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		color: var(--msvcalc-print-a, #0fb5ba);
+		color: var(--msvcalc-print-text, var(--msvcalc-print-a, #0fb5ba));
 	}
 
 	body .msvcalc-print-sheet h1 {
@@ -4314,7 +4360,7 @@ html.msvcalc-lock body {
 
 	.msvcalc-print__stat.is-main {
 		border-color: transparent;
-		color: #ffffff;
+		color: var(--msvcalc-print-ink, #ffffff);
 		background: linear-gradient(135deg, var(--msvcalc-print-a, #0fb5ba), var(--msvcalc-print-b, #84cc16));
 	}
 
@@ -4431,7 +4477,7 @@ html.msvcalc-lock body {
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		text-align: left;
-		color: var(--msvcalc-print-a, #0fb5ba);
+		color: var(--msvcalc-print-text, var(--msvcalc-print-a, #0fb5ba));
 		border-bottom: 1pt solid #e1e8ed;
 	}
 
@@ -4521,7 +4567,7 @@ html.msvcalc-lock body {
 }
 
 .msvcalc__custom-summary > .msvcalc-icon {
-	color: var(--msvcalc-accent);
+	color: var(--msvcalc-accent-text);
 }
 
 .msvcalc__custom-add {
@@ -4676,7 +4722,7 @@ html.msvcalc-lock body {
 .msvcalc .msvcalc__search-clear:focus-visible,
 .msvcalc__share .msvcalc__share-close:hover,
 .msvcalc__share .msvcalc__share-close:focus-visible {
-	color: var(--msvcalc-accent) !important;
+	color: var(--msvcalc-accent-text) !important;
 	border-color: color-mix(in srgb, var(--msvcalc-accent) 50%, var(--msvcalc-line)) !important;
 	background: var(--msvcalc-soft) !important;
 }
@@ -4715,7 +4761,8 @@ html.msvcalc-lock body {
 }
 
 .msvcalc .msvcalc__group[aria-pressed="true"] .msvcalc__badge {
-	color: var(--msvcalc-accent);
+	/* The badge is white in both modes, so use the light-mode text shade. */
+	color: var(--msvcalc-at-l, var(--msvcalc-accent));
 	background: #ffffff;
 	box-shadow: 0 2px 8px -2px rgba(6, 16, 25, 0.35);
 }
@@ -4723,6 +4770,23 @@ html.msvcalc-lock body {
 /* The branded loader laid over a view while it waits (quote submit). */
 .msvcalc__view {
 	position: relative;
+}
+
+/* The loader mark takes the brand colours when they are not our own (set in MSVCalc_Colors). */
+.msvcalc-loader-logo linearGradient stop:first-child {
+	stop-color: var(--msvcalc-loader-a, #2de2e6);
+}
+
+.msvcalc-loader-logo linearGradient stop:last-child {
+	stop-color: var(--msvcalc-loader-b, #c6ff3d);
+}
+
+.msvcalc-loader-logo radialGradient stop {
+	stop-color: var(--msvcalc-loader-glow, #0fb5ba);
+}
+
+.msvcalc-loader-logo > rect[stroke] {
+	stroke: var(--msvcalc-loader-glow, #0fb5ba);
 }
 
 /* The loader mark: the logo's cube draws itself, then glows. */

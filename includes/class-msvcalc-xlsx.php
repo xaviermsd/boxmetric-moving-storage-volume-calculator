@@ -19,9 +19,6 @@ defined( 'ABSPATH' ) || exit;
 class MSVCalc_Xlsx {
 
 	const INK    = 'FF0F1D29';
-	const TEAL   = 'FF0FB5BA';
-	const LIME   = 'FF84CC16';
-	const HEADER = 'FFE3F6F6';
 	const ZEBRA  = 'FFF5F9FA';
 	const LINE   = 'FFE1E7EC';
 
@@ -105,23 +102,46 @@ class MSVCalc_Xlsx {
 	}
 
 	/**
+	 * The site's brand colours as Excel ARGB values (our teal and lime by default).
+	 *
+	 * @return array<string, string> a, b: gradient strip; header: header row fill; line: header underline; on_dark: small text on the dark title band.
+	 */
+	private static function brand(): array {
+		list( $a, $b ) = MSVCalc_Colors::brand();
+		$p             = MSVCalc_Colors::palette( $a, $b );
+		$argb          = static function ( string $hex ): string {
+			return 'FF' . strtoupper( substr( $hex, 1 ) );
+		};
+		return array(
+			'a'       => $argb( $a ),
+			'b'       => $argb( $b ),
+			// A pale tint of the brand colour; our teal gives the original #e3f6f6.
+			'header'  => $argb( MSVCalc_Colors::mix( $a, '#ffffff', 0.88 ) ),
+			'line'    => $argb( $p['text_light'] ),
+			// Our default keeps its bright lime; other brands use their readable panel shade.
+			'on_dark' => ( '#0fb5ba' === $a && '#84cc16' === $b ) ? 'FFC6FF3D' : $argb( $p['text_panel2'] ),
+		);
+	}
+
+	/**
 	 * The stylesheet: fonts, fills, borders and cell styles.
 	 *
 	 * @return string
 	 */
 	private static function styles(): string {
+		$brand = self::brand();
 		$fonts = array(
 			'<font><sz val="11"/><color rgb="' . self::INK . '"/><name val="Calibri"/><family val="2"/></font>',
 			'<font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>',
-			'<font><sz val="10"/><color rgb="FFC6FF3D"/><name val="Calibri"/><family val="2"/></font>',
+			'<font><sz val="10"/><color rgb="' . $brand['on_dark'] . '"/><name val="Calibri"/><family val="2"/></font>',
 			'<font><b/><sz val="11"/><color rgb="' . self::INK . '"/><name val="Calibri"/><family val="2"/></font>',
 		);
 		$fills = array(
 			'<fill><patternFill patternType="none"/></fill>',
 			'<fill><patternFill patternType="gray125"/></fill>',
 			self::solid( self::INK ),
-			'<fill><gradientFill degree="0"><stop position="0"><color rgb="' . self::TEAL . '"/></stop><stop position="1"><color rgb="' . self::LIME . '"/></stop></gradientFill></fill>',
-			self::solid( self::HEADER ),
+			'<fill><gradientFill degree="0"><stop position="0"><color rgb="' . $brand['a'] . '"/></stop><stop position="1"><color rgb="' . $brand['b'] . '"/></stop></gradientFill></fill>',
+			self::solid( $brand['header'] ),
 			self::solid( self::ZEBRA ),
 		);
 		foreach ( self::STATUS as $pair ) {
@@ -131,7 +151,7 @@ class MSVCalc_Xlsx {
 		$borders = array(
 			'<border><left/><right/><top/><bottom/><diagonal/></border>',
 			'<border><left/><right/><top/><bottom style="thin"><color rgb="' . self::LINE . '"/></bottom><diagonal/></border>',
-			'<border><left/><right/><top/><bottom style="medium"><color rgb="' . self::TEAL . '"/></bottom><diagonal/></border>',
+			'<border><left/><right/><top/><bottom style="medium"><color rgb="' . $brand['line'] . '"/></bottom><diagonal/></border>',
 		);
 
 		$top = '<alignment vertical="top"/>';
@@ -220,7 +240,7 @@ class MSVCalc_Xlsx {
 
 		$xml  = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 		$xml .= '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
-		$xml .= '<sheetPr><tabColor rgb="' . self::TEAL . '"/><pageSetUpPr fitToPage="1"/></sheetPr>';
+		$xml .= '<sheetPr><tabColor rgb="' . self::brand()['a'] . '"/><pageSetUpPr fitToPage="1"/></sheetPr>';
 		$xml .= '<dimension ref="A1:' . $last . $end . '"/>';
 		$xml .= '<sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="1" ySplit="' . $head . '" topLeftCell="B' . ( $head + 1 ) . '" activePane="bottomRight" state="frozen"/><selection pane="topRight"/><selection pane="bottomLeft"/><selection pane="bottomRight" activeCell="B' . ( $head + 1 ) . '" sqref="B' . ( $head + 1 ) . '"/></sheetView></sheetViews>';
 		$xml .= '<sheetFormatPr defaultRowHeight="18" customHeight="1"/>';

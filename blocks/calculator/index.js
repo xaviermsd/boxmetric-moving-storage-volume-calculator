@@ -47,12 +47,35 @@
 		__( 'Quote requests land in your inbox', 'boxmetric-moving-storage-volume-calculator' ),
 	];
 
+	// Relative luminance of the darker of two colours (0 black, 1 white), so the
+	// preview icon can switch to white on dark brand colours.
+	const darkest = function ( list ) {
+		return Math.min.apply( null, list.map( function ( hex ) {
+			const m = String( hex ).replace( '#', '' ).match( /^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i );
+			if ( ! m ) {
+				return 1;
+			}
+			const c = [ m[ 1 ], m[ 2 ], m[ 3 ] ].map( function ( x ) {
+				const v = parseInt( x, 16 ) / 255;
+				return v <= 0.03928 ? v / 12.92 : Math.pow( ( v + 0.055 ) / 1.055, 2.4 );
+			} );
+			return 0.2126 * c[ 0 ] + 0.7152 * c[ 1 ] + 0.0722 * c[ 2 ];
+		} ) );
+	};
+
 	blocks.registerBlockType( 'msvcalc/calculator', {
 		icon: mark,
 		edit: function ( props ) {
 			const a = props.attributes;
 			const set = props.setAttributes;
 			const blockProps = useBlockProps( { className: 'msvcalc-block-preview' } );
+			// The preview tile follows the page colours: one, both, or the default look.
+			let markStyle;
+			if ( a.accent || a.accent2 ) {
+				const from = a.accent || a.accent2;
+				const to = a.accent2 || a.accent;
+				markStyle = { background: 'linear-gradient(135deg, ' + from + ', ' + to + ')', color: darkest( [ from, to ] ) < 0.18 ? '#ffffff' : '#061019' };
+			}
 
 			return el(
 				element.Fragment,
@@ -128,7 +151,7 @@
 							BaseControl,
 							{
 								id: 'msvcalc-block-accent',
-								label: __( 'Accent colour', 'boxmetric-moving-storage-volume-calculator' ),
+								label: __( 'Main colour', 'boxmetric-moving-storage-volume-calculator' ),
 								help: __( 'Clear it to use the colour from the plugin settings.', 'boxmetric-moving-storage-volume-calculator' ),
 								__nextHasNoMarginBottom: true,
 							},
@@ -141,6 +164,24 @@
 									set( { accent: value || '' } );
 								},
 							} )
+						),
+						el(
+							BaseControl,
+							{
+								id: 'msvcalc-block-accent2',
+								label: __( 'Gradient colour', 'boxmetric-moving-storage-volume-calculator' ),
+								help: __( 'Blended with the main colour. Pick the same colour as the main one for one solid colour. Clear it to use the plugin settings.', 'boxmetric-moving-storage-volume-calculator' ),
+								__nextHasNoMarginBottom: true,
+							},
+							el( ColorPalette, {
+								colors: palette,
+								value: a.accent2 || undefined,
+								disableCustomColors: false,
+								clearable: true,
+								onChange: function ( value ) {
+									set( { accent2: value || '' } );
+								},
+							} )
 						)
 					)
 				),
@@ -150,7 +191,7 @@
 					el(
 						'div',
 						{ className: 'msvcalc-block-preview__card' },
-						el( 'span', { className: 'msvcalc-block-preview__mark', style: a.accent ? { background: a.accent } : undefined }, mark ),
+						el( 'span', { className: 'msvcalc-block-preview__mark', style: markStyle }, mark ),
 						el(
 							'div',
 							null,

@@ -1626,7 +1626,7 @@ body.msvcalc-report {
 	padding: 9px 16px;
 	border: 0;
 	border-radius: 999px;
-	color: #ffffff;
+	color: var(--msvcalc-r-on, #ffffff);
 	font: inherit;
 	cursor: pointer;
 	background: linear-gradient(135deg, var(--msvcalc-a), var(--msvcalc-b));
@@ -1682,8 +1682,25 @@ body.msvcalc-report {
 	width: 48px;
 	height: 48px;
 	border-radius: 13px;
-	color: #ffffff;
+	color: var(--msvcalc-r-on, #ffffff);
 	background: linear-gradient(135deg, var(--msvcalc-a), var(--msvcalc-b));
+}
+
+/* The company logo from the settings, in place of the mark. */
+.msvcalc-r-logo {
+	display: flex;
+	align-items: center;
+	flex: none;
+	max-width: 180px;
+	height: 48px;
+}
+
+.msvcalc-r-logo img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 48px;
 }
 
 .msvcalc-r-eyebrow {
@@ -1692,7 +1709,7 @@ body.msvcalc-report {
 	font-weight: 700;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--msvcalc-a);
+	color: var(--msvcalc-r-text, var(--msvcalc-a));
 }
 
 .msvcalc-r-head h1 {
@@ -1747,13 +1764,14 @@ body.msvcalc-report {
 }
 
 .msvcalc-r-stats .is-main {
-	color: #ffffff;
+	color: var(--msvcalc-r-on, #ffffff);
 	border-color: transparent;
 	background: linear-gradient(135deg, var(--msvcalc-a), var(--msvcalc-b));
 }
 
 .msvcalc-r-stats .is-main span {
-	color: rgba(255, 255, 255, 0.9);
+	color: var(--msvcalc-r-on, #ffffff);
+	opacity: 0.9;
 }
 
 .msvcalc-r-fits {
@@ -1841,7 +1859,7 @@ body.msvcalc-report {
 .msvcalc-r-table th {
 	padding: 8px;
 	text-align: left;
-	color: #ffffff;
+	color: var(--msvcalc-r-on, #ffffff);
 	background: transparent;
 }
 
@@ -2130,4 +2148,263 @@ body.msvcalc-report {
 	.msvcalc-busy {
 		top: 46px;
 	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Look & feel: theme colour swatches, live preview, logo picker        */
+/* ------------------------------------------------------------------ */
+
+.msvcalc-swatches {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.msvcalc-swatches__label {
+	margin-right: 2px;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.msvcalc-swatch {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 1px solid rgba(0, 0, 0, 0.18);
+	border-radius: 50%;
+	background: var(--msvcalc-swatch);
+	cursor: pointer;
+}
+
+.msvcalc-swatch:hover,
+.msvcalc-swatch:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.msvcalc-settings tr.msvcalc-row-off {
+	opacity: 0.45;
+}
+
+.msvcalc-brand-preview {
+	--msvcalc-grad: linear-gradient(135deg, var(--msvcalc-accent, #0fb5ba), var(--msvcalc-accent-2, #84cc16));
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 12px;
+	max-width: 860px;
+}
+
+.msvcalc-brand-preview__pane {
+	--pv-bg: var(--msvcalc-bg-l, #ffffff);
+	--pv-card: #ffffff;
+	--pv-text: #0f1d29;
+	--pv-muted: #5b6b78;
+	--pv-line: #e1e8ed;
+	--pv-ink: var(--msvcalc-ink-l, #ffffff);
+	--pv-at: var(--msvcalc-at-l, var(--msvcalc-accent, #0fb5ba));
+	display: grid;
+	gap: 10px;
+	padding: 14px;
+	border: 1px solid var(--pv-line);
+	border-radius: 14px;
+	color: var(--pv-text);
+	background: var(--pv-bg);
+}
+
+.msvcalc-brand-preview--dark {
+	--pv-bg: #061019;
+	--pv-card: #0d2232;
+	--pv-text: #f2fbff;
+	--pv-muted: #a9bdcc;
+	--pv-line: rgba(255, 255, 255, 0.12);
+	--pv-ink: var(--msvcalc-ink-d, #061019);
+	--pv-at: var(--msvcalc-at-d, var(--msvcalc-accent, #0fb5ba));
+}
+
+.msvcalc-brand-preview__mode {
+	margin: 0;
+	color: var(--pv-muted);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.msvcalc-brand-preview__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.msvcalc-brand-preview__tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border: 1px solid var(--pv-line);
+	border-radius: 999px;
+	background: var(--pv-card);
+	font-weight: 600;
+}
+
+.msvcalc-brand-preview__tab.is-on {
+	border-color: transparent;
+	color: var(--pv-ink);
+	background: var(--msvcalc-grad);
+}
+
+.msvcalc-brand-preview__tab b {
+	display: inline-grid;
+	place-items: center;
+	min-width: 18px;
+	height: 18px;
+	border-radius: 9px;
+	color: var(--msvcalc-at-l, var(--msvcalc-accent, #0fb5ba));
+	background: #ffffff;
+	font-size: 11px;
+}
+
+.msvcalc-brand-preview__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px;
+	border: 1px solid var(--pv-at);
+	border-radius: 12px;
+	background: var(--pv-card);
+}
+
+.msvcalc-brand-preview__icon {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	color: var(--pv-at);
+	background: color-mix(in srgb, var(--msvcalc-accent, #0fb5ba) 14%, transparent);
+}
+
+.msvcalc-brand-preview__icon .msvcalc-icon {
+	fill: none;
+}
+
+.msvcalc-brand-preview__name {
+	flex: 1;
+	font-weight: 600;
+}
+
+.msvcalc-brand-preview__name small {
+	display: block;
+	color: var(--pv-muted);
+	font-weight: 400;
+}
+
+.msvcalc-brand-preview__plus {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	color: var(--pv-ink);
+	background: var(--msvcalc-grad);
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.msvcalc-brand-preview__link {
+	color: var(--pv-at);
+	font-weight: 700;
+}
+
+.msvcalc-brand-preview__button {
+	padding: 9px 16px;
+	border-radius: 999px;
+	color: var(--pv-ink);
+	background: var(--msvcalc-grad);
+	font-weight: 700;
+}
+
+.msvcalc-brand-preview__panel {
+	display: grid;
+	align-content: center;
+	gap: 4px;
+	padding: 16px;
+	border-radius: 14px;
+	color: #a9bdcc;
+	background: #061019;
+}
+
+.msvcalc-brand-preview__panel strong {
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1.1;
+	background: linear-gradient(120deg, #ffffff 10%, color-mix(in srgb, var(--msvcalc-at-p, #0fb5ba) 70%, #ffffff) 55%, color-mix(in srgb, var(--msvcalc-at-p2, #84cc16) 70%, #ffffff) 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.msvcalc-brand-preview__panel strong small {
+	font-size: 16px;
+}
+
+.msvcalc-brand-preview__bar {
+	display: block;
+	height: 6px;
+	margin-top: 8px;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.msvcalc-brand-preview__bar i {
+	display: block;
+	width: 55%;
+	height: 100%;
+	border-radius: 3px;
+	/* The same readable shades the real summary panel uses. */
+	background: linear-gradient(90deg, var(--msvcalc-at-p, #0fb5ba), var(--msvcalc-at-p2, #84cc16));
+}
+
+.msvcalc-brand-preview__notes {
+	max-width: 860px;
+	margin: 10px 0 0;
+	padding: 10px 14px 10px 30px;
+	border: 1px solid #c5d9ed;
+	border-radius: 8px;
+	background: #f0f6fc;
+	list-style: disc;
+}
+
+.msvcalc-brand-preview__notes[hidden] {
+	display: none;
+}
+
+.msvcalc-logo-field {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.msvcalc-logo-field__preview:empty {
+	display: none;
+}
+
+.msvcalc-logo-field__preview img {
+	display: block;
+	max-width: 200px;
+	max-height: 60px;
+	padding: 6px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #ffffff;
+}
+
+.msvcalc-logo-field__remove[hidden] {
+	display: none;
 }

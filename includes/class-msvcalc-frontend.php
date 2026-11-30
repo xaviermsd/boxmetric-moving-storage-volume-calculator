@@ -100,7 +100,8 @@ final class MSVCalc_Frontend {
 			'quote'  => isset( $attributes['showQuote'] ) ? ( $attributes['showQuote'] ? 'yes' : 'no' ) : '',
 			'title'  => (string) ( $attributes['title'] ?? '' ),
 			'intro'  => (string) ( $attributes['intro'] ?? '' ),
-			'accent' => (string) ( $attributes['accent'] ?? '' ),
+			'accent'  => (string) ( $attributes['accent'] ?? '' ),
+			'accent2' => (string) ( $attributes['accent2'] ?? '' ),
 		);
 
 		$wrapper = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( array( 'class' => 'msvcalc-block' ) ) : 'class="msvcalc-block"';
@@ -112,7 +113,7 @@ final class MSVCalc_Frontend {
 	 * Shortcode callback.
 	 *
 	 * Attributes: units (m3|ft3), theme (light|dark|auto), quote (yes|no),
-	 * title, intro, accent (hex colour).
+	 * title, intro, accent and accent2 (hex colours: main and gradient).
 	 *
 	 * @param array<string, string>|string $atts Shortcode attributes.
 	 * @return string
@@ -125,12 +126,27 @@ final class MSVCalc_Frontend {
 				'quote'  => '',
 				'title'  => '',
 				'intro'  => '',
-				'accent' => '',
+				'accent'  => '',
+				'accent2' => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::SHORTCODE
 		);
 		return self::render( $atts );
+	}
+
+	/**
+	 * Address of the company logo from the settings, or '' when none is set.
+	 *
+	 * @return string
+	 */
+	public static function logo_url(): string {
+		$id = (int) MSVCalc_Settings::get( 'logo' );
+		if ( ! $id ) {
+			return '';
+		}
+		$url = wp_get_attachment_image_url( $id, 'medium' );
+		return $url ? (string) $url : '';
 	}
 
 	/**
@@ -148,17 +164,13 @@ final class MSVCalc_Frontend {
 		$quote  = '' === ( $atts['quote'] ?? '' ) ? (bool) $settings['quote_enabled'] : ( 'yes' === $atts['quote'] && $settings['quote_enabled'] );
 		$title  = '' !== ( $atts['title'] ?? '' ) ? sanitize_text_field( $atts['title'] ) : MSVCalc_Settings::text( 'title' );
 		$intro  = '' !== ( $atts['intro'] ?? '' ) ? sanitize_text_field( $atts['intro'] ) : MSVCalc_Settings::text( 'intro' );
-		$accent = sanitize_hex_color( $atts['accent'] ?? '' );
-		$accent = $accent ? $accent : $settings['accent'];
+		$accent = (string) sanitize_hex_color( $atts['accent'] ?? '' );
+		$second = (string) sanitize_hex_color( $atts['accent2'] ?? '' );
 
 		self::enqueue();
 
-		$style = sprintf(
-			'--msvcalc-accent:%1$s;--msvcalc-accent-2:%2$s;--msvcalc-radius:%3$dpx;',
-			$accent,
-			$settings['accent_2'],
-			(int) $settings['radius']
-		);
+		// Brand colours plus the readable text colours worked out from them.
+		$style = MSVCalc_Colors::css_vars( $accent, $second ) . sprintf( '--msvcalc-radius:%dpx;', (int) $settings['radius'] );
 
 		$options = array(
 			'units' => $units,
@@ -268,6 +280,7 @@ final class MSVCalc_Frontend {
 				'locale'      => str_replace( '_', '-', determine_locale() ),
 				'storageKey'  => 'msvcalc_' . substr( md5( home_url() ), 0, 8 ),
 				'companyName' => MSVCalc_Settings::text( 'company_name' ),
+				'logoUrl'     => self::logo_url(),
 				'siteName'    => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 			),
 			'i18n'       => self::strings() + self::box_choices(),
@@ -332,7 +345,7 @@ final class MSVCalc_Frontend {
 			'fewerPresets'    => __( 'Fewer', 'boxmetric-moving-storage-volume-calculator' ),
 			'quickStartHelp'  => __( 'Pick your home size to fill in a typical inventory, then adjust it.', 'boxmetric-moving-storage-volume-calculator' ),
 			'presetApplied'   => __( 'Typical inventory added. Adjust the quantities to match your home.', 'boxmetric-moving-storage-volume-calculator' ),
-			'presetConfirm'   => __( 'Replace your current list with a typical inventory?', 'boxmetric-moving-storage-volume-calculator' ),
+			'presetReplaced'  => __( 'Your list was replaced with a typical inventory.', 'boxmetric-moving-storage-volume-calculator' ),
 			'rooms'           => __( 'Rooms', 'boxmetric-moving-storage-volume-calculator' ),
 			'groups'          => __( 'Categories', 'boxmetric-moving-storage-volume-calculator' ),
 			'chooseIcon'      => __( 'Choose an icon', 'boxmetric-moving-storage-volume-calculator' ),
