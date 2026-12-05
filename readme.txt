@@ -22,7 +22,7 @@ Visitors list what they are moving, room by room, and see the total volume updat
 
 Watch the full guide (4:33): a customer builds a list, asks for a quote, and the request lands in Leads. Every screen uses demo data.
 
-https://www.youtube.com/watch?v=NWQb5rNFaXc
+https://www.youtube.com/watch?v=dkLgPKgMr0U
 
 = For your visitors =
 

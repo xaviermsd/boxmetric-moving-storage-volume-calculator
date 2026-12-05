@@ -75,9 +75,9 @@ Click a task to jump straight to how it works.
 
 ## See it in action
 
-<a href="https://youtu.be/NWQb5rNFaXc"><img src=".github/media/video-preview.jpg" width="100%" alt="Play the BoxMetric guide video on YouTube (4:33)"></a>
+<a href="https://youtu.be/dkLgPKgMr0U"><img src=".github/media/video-preview.jpg" width="100%" alt="Play the BoxMetric guide video on YouTube (4:33)"></a>
 
-[Watch the full guide on YouTube (4:33)](https://youtu.be/NWQb5rNFaXc). Every screen uses demo data.
+[Watch the full guide on YouTube (4:33)](https://youtu.be/dkLgPKgMr0U). Every screen uses demo data.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0f1d29','primaryTextColor':'#f2fbff','primaryBorderColor':'#84cc16','lineColor':'#0fb5ba','secondaryColor':'#0f1d29','tertiaryColor':'#0b151e'}}}%%
@@ -495,8 +495,8 @@ GPL-2.0-or-later. See [LICENSE](LICENSE).
 <p align="center">
   <a href="https://www.worklancio.in"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/btn-website.png" height="46" alt="Visit my website, worklancio.in"></a>&nbsp;
   <a href="https://wa.me/919898528376?text=Hi%20Harsh%2C%20I%20saw%20the%20Moving%20%26%20Storage%20Volume%20Calculator%20on%20GitHub%20and%20have%20a%20project%20in%20mind."><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/btn-whatsapp.png" height="46" alt="Chat on WhatsApp"></a>&nbsp;
-  <a href="https://www.linkedin.com/in/iamharshprajapati/"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/btn-linkedin.png" height="46" alt="Connect on LinkedIn"></a>&nbsp;
-  <a href="https://www.instagram.com/harshprajapatiofficial/"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/btn-instagram.png" height="46" alt="Follow on Instagram"></a>
+  <a href="https://www.linkedin.com/company/worklancio/"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/btn-linkedin.png" height="46" alt="Connect on LinkedIn"></a>&nbsp;
+  <a href="https://www.instagram.com/worklancio.in"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/btn-instagram.png" height="46" alt="Follow on Instagram"></a>
 </p>
 
 <p align="center">
