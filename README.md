@@ -92,7 +92,7 @@ flowchart LR
 
 ## Build the inventory
 
-<img src=".wordpress-org/screenshot-1.png" alt="The calculator: Quick Starts, room categories, item cards and the live total with van, container and storage suggestions" width="100%">
+<img src=".wordpress-org/screenshot-8.jpg" alt="A moving calculator on your site. Your customers add their things and see the total straight away." width="100%">
 
 - **441 items in 21 rooms**, grouped into Home, Garage & garden, Specialty items, Boxes & packing and Business.
 - **Quick Starts** fill a typical home in one tap. Customers then adjust the quantities.
@@ -117,7 +117,7 @@ flowchart LR
 
 ## Count the boxes
 
-<img src=".wordpress-org/screenshot-2.png" alt="The box estimator: five quick questions and a suggested count for each box size" width="100%">
+<img src=".wordpress-org/screenshot-11.jpg" alt="How many boxes do I need? Five quick questions, and they get a number." width="100%">
 
 Most customers have no idea how many boxes they need. Under **Boxes & packing**, the box estimator asks five
 quick questions (home size, cupboards, books, kitchen and loft) and suggests a count for each box size.
@@ -127,7 +127,7 @@ One click adds them all to the list, and it can be undone.
 
 ## Get the quote request
 
-<img src=".wordpress-org/screenshot-3.png" alt="The quote form with the forgotten-rooms reminder, contact details and move details, next to the inventory summary" width="100%">
+<img src=".wordpress-org/screenshot-17.jpg" alt="Then they ask you for a quote. One short form. The list goes with it." width="100%">
 
 1. The customer clicks **Get my free quote**.
 2. A reminder lists the rooms they have not added anything from, such as the bathroom or the loft.
@@ -147,7 +147,7 @@ the thank-you message or page, the email that receives requests, and whether the
 
 ## Share or print the list
 
-<img src=".wordpress-org/screenshot-4.png" alt="The share window with a link to the list and WhatsApp, email and more options" width="100%">
+<img src=".wordpress-org/screenshot-14.jpg" alt="They can share the list too. With a partner, a landlord or you." width="100%">
 
 - **Share** creates a link that opens the same list on any device. It holds the items only, never contact details, and nothing is stored on your server.
 - **Print** gives a clean, branded inventory with the totals and what it fits in.
@@ -156,7 +156,7 @@ the thank-you message or page, the email that receives requests, and whether the
 
 ## Every request in your inbox
 
-<img src=".wordpress-org/screenshot-5.png" alt="The branded quote request email with the volume, what it fits in and the customer details" width="100%">
+<img src=".wordpress-org/screenshot-18.jpg" alt="Every request comes by email. With everything you need to answer." width="100%">
 
 Each request arrives as a branded email with the total volume, items, boxes and weight, the best-fit vehicle,
 container and storage unit, every customer and move detail, and the full item list room by room.
@@ -170,7 +170,7 @@ container and storage unit, every customer and move detail, and the full item li
 
 ## Manage every lead
 
-<img src=".wordpress-org/screenshot-6.png" alt="The Leads list with totals, status views, filters and Excel, CSV and PDF export" width="100%">
+<img src=".wordpress-org/screenshot-19.jpg" alt="All your requests in one place. Open BoxMetric, then Leads. You can filter and search them too." width="100%">
 
 **BoxMetric > Leads** keeps every enquiry in one place.
 
@@ -179,7 +179,7 @@ container and storage unit, every customer and move detail, and the full item li
 - Search, filter by service and date, sort and bulk-update.
 - Export the filtered list as a branded **Excel** workbook (with an item-by-item inventory sheet), a plain **CSV** for your CRM, or a **PDF report**.
 
-<img src=".wordpress-org/screenshot-7.png" alt="A lead with quick contact actions, the status pipeline and a follow-up reminder" width="100%">
+<img src=".wordpress-org/screenshot-21.jpg" alt="Never forget to call back. Set the status and a date for the next step." width="100%">
 
 Open a lead to **email, call or WhatsApp** the customer in one click, log the contact, move it along the
 pipeline, set a **follow-up reminder** and keep **notes**. A timeline records everything that happened.
@@ -216,7 +216,7 @@ Under **Settings > Data & privacy > Who can manage leads**, choose **Administrat
 
 ## Match your brand
 
-<img src=".wordpress-org/screenshot-8.png" alt="The calculator in two different brand colours, with the Look and feel settings and live preview" width="100%">
+<img src=".wordpress-org/screenshot-3.jpg" alt="Your colours and your logo. Open Settings, then Look &amp; feel." width="100%">
 
 Under **BoxMetric > Settings > Look & feel**, set your colours once and they carry through everywhere:
 the calculator, the quote emails, the printout, the PDF report, the Excel export and the loading animation.

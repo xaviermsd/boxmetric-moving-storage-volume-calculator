@@ -20,9 +20,9 @@ Visitors list what they are moving, room by room, and see the total volume updat
 
 = See it in action =
 
-Watch the full guide (4:33): a customer builds a list, asks for a quote, and the request lands in Leads. Every screen uses demo data.
+Watch the guide (3:15): install the plugin, add the calculator to a page, then follow one customer from the first item to a quote request in Leads. Every screen uses demo data.
 
-https://www.youtube.com/watch?v=dkLgPKgMr0U
+https://www.youtube.com/watch?v=-kz_M3ZqTII
 
 = For your visitors =
 
@@ -168,14 +168,29 @@ By default your settings, items and quote requests are kept, in case you reinsta
 
 == Screenshots ==
 
-1. Build a moving inventory room by room, with Quick Starts, a live total and the best-fit van, container and storage unit.
-2. "How many boxes do I need?": five quick questions suggest a count for each box size and add them to the list in one click.
-3. "Get my free quote" in one short form that reminds customers about rooms they may have missed.
-4. Share the list with a link, or print a branded copy.
-5. Every request lands in your inbox as a branded email.
-6. Leads: every enquiry in one place, with follow-ups, filters and Excel, CSV or PDF export.
-7. Follow each lead through to a booking with quick contact actions, a status, follow-up reminders and notes.
-8. Your brand colours and logo: pick them once, with a live preview, and they carry through the calculator, emails, printouts and exports.
+1. Install it from your dashboard. Open Plugins, Add Plugin. It is free.
+2. Set it up for your country. Open BoxMetric, then Settings.
+3. Your colours and your logo. Open Settings, then Look & feel.
+4. Choose where requests go. Open Settings, then Quote form.
+5. Use your own vans. Open BoxMetric, then Vehicles & storage.
+6. Change the rooms and items. Open BoxMetric, then Rooms & items, and pick a room.
+7. Put it on any page. Or paste the shortcode [msvcalc_calculator].
+8. A moving calculator on your site. Your customers add their things and see the total straight away.
+9. They can search in their own words. Type settee and it finds the sofa.
+10. Something not in the list? They add it with its own size.
+11. How many boxes do I need? Five quick questions, and they get a number.
+12. Cubic metres or cubic feet. Your customers switch whenever they like.
+13. The right van, straight away. It also suggests a container and a storage unit.
+14. They can share the list too. With a partner, a landlord or you.
+15. Made for the phone too. The same calculator, easy to use with one thumb.
+16. It asks about forgotten rooms. Before they send the list, it shows what is still empty.
+17. Then they ask you for a quote. One short form. The list goes with it.
+18. Every request comes by email. With everything you need to answer.
+19. All your requests in one place. Open BoxMetric, then Leads. You can filter and search them too.
+20. Open one and see the whole move. Volume, van, addresses, date and extras on one page.
+21. Never forget to call back. Set the status and a date for the next step.
+22. Keep your notes with the lead. Your customers never see them.
+23. Export your leads. To Excel, CSV or PDF. This is the PDF.
 
 == Changelog ==
 
