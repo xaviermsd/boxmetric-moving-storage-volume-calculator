@@ -75,9 +75,9 @@ Click a task to jump straight to how it works.
 
 ## See it in action
 
-<a href="https://youtu.be/dOiRo6tJWwI"><img src=".github/media/video-showcase.jpg" width="100%" alt="Play the BoxMetric video on YouTube (1:44)"></a>
+<a href="https://youtu.be/v_h_zB8SRl4"><img src=".github/media/video-guide.jpg" width="100%" alt="Play the BoxMetric guide on YouTube (3:18)"></a>
 
-[Watch the video on YouTube (1:44)](https://youtu.be/dOiRo6tJWwI). Every screen uses demo data.
+[Watch the step by step guide on YouTube (3:18)](https://youtu.be/v_h_zB8SRl4), or the [short version (1:44)](https://youtu.be/dOiRo6tJWwI). Every screen uses demo data.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0f1d29','primaryTextColor':'#f2fbff','primaryBorderColor':'#84cc16','lineColor':'#0fb5ba','secondaryColor':'#0f1d29','tertiaryColor':'#0b151e'}}}%%

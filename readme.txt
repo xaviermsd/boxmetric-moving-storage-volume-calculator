@@ -22,7 +22,7 @@ Visitors list what they are moving, room by room, and see the total volume updat
 
 Watch the guide (3:15): install the plugin, add the calculator to a page, then follow one customer from the first item to a quote request in Leads. Every screen uses demo data.
 
-https://www.youtube.com/watch?v=-kz_M3ZqTII
+https://www.youtube.com/watch?v=v_h_zB8SRl4
 
 = For your visitors =
 
