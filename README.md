@@ -18,19 +18,19 @@
 </p>
 
 <p align="center">
-  <a href="https://wordpress.org/plugins/boxmetric-moving-storage-volume-calculator/"><img src="https://img.shields.io/badge/WordPress.org-Get%20BoxMetric-84cc16?style=for-the-badge&logo=wordpress&logoColor=84cc16&labelColor=0f1d29" alt="Get BoxMetric on WordPress.org"></a>
-  <a href="https://downloads.wordpress.org/plugin/boxmetric-moving-storage-volume-calculator.latest-stable.zip"><img src="https://img.shields.io/badge/Download-Latest%20zip-0fb5ba?style=for-the-badge&logo=github&logoColor=0fb5ba&labelColor=0f1d29" alt="Download the latest zip"></a>
-  <a href="#see-it-in-action"><img src="https://img.shields.io/badge/See%20it-In%20action-a9bdcc?style=for-the-badge&logo=youtube&logoColor=a9bdcc&labelColor=0f1d29" alt="See it in action"></a>
+  <a href="https://wordpress.org/plugins/boxmetric-moving-storage-volume-calculator/"><img src="https://img.shields.io/badge/WordPress.org-Get%20BoxMetric-0046c7?style=for-the-badge&logo=wordpress&logoColor=ffffff&labelColor=142a5c" alt="Get BoxMetric on WordPress.org"></a>
+  <a href="https://downloads.wordpress.org/plugin/boxmetric-moving-storage-volume-calculator.latest-stable.zip"><img src="https://img.shields.io/badge/Download-Latest%20zip-0046c7?style=for-the-badge&logo=github&logoColor=ffffff&labelColor=142a5c" alt="Download the latest zip"></a>
+  <a href="#see-it-in-action"><img src="https://img.shields.io/badge/See%20it-In%20action-0046c7?style=for-the-badge&logo=youtube&logoColor=ffffff&labelColor=142a5c" alt="See it in action"></a>
 </p>
 
 <p align="center">
-  <a href="https://wordpress.org/plugins/boxmetric-moving-storage-volume-calculator/"><img src="https://img.shields.io/wordpress/plugin/v/boxmetric-moving-storage-volume-calculator?label=version&color=84cc16&labelColor=0f1d29" alt="Version on WordPress.org"></a>
-  <img src="https://img.shields.io/badge/WordPress-6.7%2B-0fb5ba?labelColor=0f1d29" alt="WordPress 6.7+">
-  <img src="https://img.shields.io/badge/PHP-7.4%2B-0fb5ba?labelColor=0f1d29" alt="PHP 7.4+">
-  <img src="https://img.shields.io/badge/items-441-84cc16?labelColor=0f1d29" alt="441 items">
-  <img src="https://img.shields.io/badge/block%20%2B%20shortcode-yes-84cc16?labelColor=0f1d29" alt="Block and shortcode">
-  <img src="https://img.shields.io/badge/tracking-none-84cc16?labelColor=0f1d29" alt="No tracking">
-  <img src="https://img.shields.io/badge/license-GPL--2.0--or--later-a9bdcc?labelColor=0f1d29" alt="License GPL-2.0-or-later">
+  <a href="https://wordpress.org/plugins/boxmetric-moving-storage-volume-calculator/"><img src="https://img.shields.io/wordpress/plugin/v/boxmetric-moving-storage-volume-calculator?label=version&color=0046c7&labelColor=142a5c" alt="Version on WordPress.org"></a>
+  <img src="https://img.shields.io/badge/WordPress-6.7%2B-0046c7?labelColor=142a5c" alt="WordPress 6.7+">
+  <img src="https://img.shields.io/badge/PHP-7.4%2B-0046c7?labelColor=142a5c" alt="PHP 7.4+">
+  <img src="https://img.shields.io/badge/items-441-0046c7?labelColor=142a5c" alt="441 items">
+  <img src="https://img.shields.io/badge/block%20%2B%20shortcode-yes-0046c7?labelColor=142a5c" alt="Block and shortcode">
+  <img src="https://img.shields.io/badge/tracking-none-0046c7?labelColor=142a5c" alt="No tracking">
+  <img src="https://img.shields.io/badge/license-GPL--2.0--or--later-0046c7?labelColor=142a5c" alt="License GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -485,18 +485,15 @@ GPL-2.0-or-later. See [LICENSE](LICENSE).
 
 ---
 
-<h3 align="center">Need a calculator, CRM or plugin built for your business?</h3>
-
 <p align="center">
-  I build WordPress plugins, CRMs and web apps that save teams hours every week.<br>
-  Tell me what slows your team down, and let's fix it.
+  <a href="https://wa.me/919898528376?text=Hi%20Harsh%2C%20I%20saw%20BoxMetric%20on%20GitHub%20and%20have%20a%20project%20in%20mind."><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/cta.jpg" width="100%" alt="Have a project in mind? Let's build it together. Tell us what slows your team down, and let's fix it. Chat on WhatsApp."></a>
 </p>
 
 <p align="center">
-  <a href="https://www.worklancio.in"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/button-website.png" height="46" alt="Visit my website, worklancio.in"></a>&nbsp;
-  <a href="https://wa.me/919898528376?text=Hi%20Harsh%2C%20I%20saw%20the%20Moving%20%26%20Storage%20Volume%20Calculator%20on%20GitHub%20and%20have%20a%20project%20in%20mind."><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/button-whatsapp.png" height="46" alt="Chat on WhatsApp"></a>&nbsp;
-  <a href="https://www.linkedin.com/company/worklancio/"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/button-linkedin.png" height="46" alt="Connect on LinkedIn"></a>&nbsp;
-  <a href="https://www.instagram.com/worklancio.in"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/button-instagram.png" height="46" alt="Follow on Instagram"></a>
+  <a href="https://www.worklancio.in"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/button-website.png" height="46" alt="Visit our website, worklancio.in"></a>&nbsp;
+  <a href="https://wa.me/919898528376?text=Hi%20Harsh%2C%20I%20saw%20BoxMetric%20on%20GitHub%20and%20have%20a%20project%20in%20mind."><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/button-whatsapp.png" height="46" alt="Chat on WhatsApp"></a>&nbsp;
+  <a href="https://www.worklancio.in/contact"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/button-quote.png" height="46" alt="Get a free quote from Worklancio"></a>&nbsp;
+  <a href="https://www.linkedin.com/company/worklancio/"><img src="https://raw.githubusercontent.com/xaviermsd/xaviermsd/main/assets/button-linkedin.png" height="46" alt="Connect on LinkedIn"></a>
 </p>
 
 <p align="center">
